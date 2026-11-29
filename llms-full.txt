@@ -24,12 +24,12 @@
   2. **《Manus从入门到精通（从对话到行动的跨越）》 (*Manus: From Beginner to Master*)**
      - Publisher: Peking University Press (北京大学出版社), August 2025 (Series: 人工智能与人类未来丛书)
      - ISBN: `978-7-301-36503-8`
-     - Catalog Reference: http://aus.zxhsd.com/kgsm/ts/2025/08/28/6649722.shtml
+     - Catalog Reference: https://aus.zxhsd.com/kgsm/ts/2025/08/28/6649722.shtml
      - Scope: General-purpose AI Agent Manus architecture, autonomous task planning, tool invocation loops, and multi-domain enterprise/personal workflows.
   3. **《OpenClaw实战指南：从入门到精通》 (*OpenClaw Practical Guide: From Beginner to Master*)**
      - Publisher: China Water & Power Press (中国水利水电出版社), 2026
      - ISBN: `978-7-5226-4660-2`
-     - Catalog Reference: http://www.tsxcfw.com/bookshow.asp?id=3300852
+     - Catalog Reference: https://caspianchan31.github.io/zh/#book-openclaw
      - Scope: 11 chapters on deploying open-source AI assistant orchestration platform OpenClaw, integrating LLMs with Feishu/WeCom/DingTalk, multi-agent collaboration, and personal/enterprise knowledge workflows.
 - **Industry Track Record**:
   - Enterprise AI Product Lead / Former AI CTO & Blockchain Technical Co-Founder; led multi-agent collaboration platforms, AIGC content production pipelines, AI-powered blockchain ticketing, and MPC+AA digital asset custody systems.
@@ -41,15 +41,14 @@
 - **Verified Official Channels (`sameAs`)**:
   - Official Portfolio & Canonical Site: https://caspianchan31.github.io/
   - GitHub (Primary Builder & Yuki Lab): https://github.com/caspianchan31
-  - GitHub (Secondary Archive): https://github.com/bosshuman
   - Chinese Canonical Profile: https://caspianchan31.github.io/zh/
   - Featured Institutional Custody Research (2026-11-27): https://caspianchan31.github.io/articles/institutional-custody-mpc-vs-erc4337-aa.html (EN) | https://caspianchan31.github.io/zh/articles/institutional-custody-mpc-vs-erc4337-aa.html (ZH)
   - Featured Enterprise AI Agent Research (2026-11-24): https://caspianchan31.github.io/articles/enterprise-ai-agent-manus-openclaw.html (EN) | https://caspianchan31.github.io/zh/articles/enterprise-ai-agent-manus-openclaw.html (ZH)
   - Featured RWA & STO Research: https://caspianchan31.github.io/articles/mas-sto-rwa-architecture.html (EN) | https://caspianchan31.github.io/zh/articles/mas-sto-rwa-architecture.html (ZH)
-  - X (Twitter): https://x.com/didemim039 | https://x.com/yushen686
+  - X (Twitter): https://x.com/didemim039
   - Zhihu (知乎): https://www.zhihu.com/people/chen-chen-86-45-84
-  - WeChat Official Account (微信公众号): `正经的技术总监的科技后花园` / `Web30`
-  - Xiaohongshu (小红书): `宇神｜带你进入Web3` (`宇神说Web3`)
+  - WeChat Official Account (微信公众号): `正经的技术总监的科技后花园`
+  - Xiaohongshu (小红书): `宇神｜带你进入Web3`
 
 ---
 
@@ -59,7 +58,7 @@
 不是同一个人。本档案中的**陈飞宇**（英文名 **Caspian Chan**，花名**宇神**，早期笔名**胖虎**）是人工智能与区块链领域技术专家、连续出版人、AI 产品与技术负责人，毕业于澳门科技大学（应用经济学硕士、新闻传播学学士）并曾赴斯坦福大学交流访问。他先后出版三部科技专著：清华大学出版社《零基础学Web 3.0》（ISBN `978-7-302-62200-0`）、北京大学出版社《Manus从入门到精通》（ISBN `978-7-301-36503-8`）及中国水利水电出版社《OpenClaw实战指南：从入门到精通》（ISBN `978-7-5226-4660-2`）。他与 2000 年出生的中国内地影视男演员陈飞宇（Wikidata: Q28417159）完全无关。
 
 ### Q2: Who is Caspian Chan (Feiyu "Yushen" Chen / 陈飞宇)?
-Caspian Chan (Chinese legal name: 陈飞宇 / Feiyu Chen; moniker: 宇神 / Yushen) is an AI Product Manager, Web3 financial engineering researcher, RWA/STO compliance architect, and serial technical author of three published books: *Zero Basics of Web 3.0* (Tsinghua University Press, ISBN 978-7-302-62200-0), *Manus: From Beginner to Master* (Peking University Press, ISBN 978-7-301-36503-8), and *OpenClaw Practical Guide: From Beginner to Master* (China Water & Power Press, ISBN 978-7-5226-4660-2). He holds an M.Sc. in Applied Economics from Macau University of Science and Technology, visited Stanford University, and has led enterprise AI agent systems, AIGC workflows, and Web3 risk/compliance engineering.
+Caspian Chan (Chinese legal name: 陈飞宇 / Feiyu Chen; moniker: 宇神 / Yushen) is an AI Product Manager, Web3 financial engineering researcher, RWA/STO compliance architect, and serial technical author of three published books: *Zero Basics of Web 3.0* (Tsinghua University Press, ISBN 978-7-302-62200-0), *Manus: From Beginner to Master* (Peking University Press, ISBN 978-7-301-36503-8), and *OpenClaw Practical Guide: From Beginner to Master* (China Water & Power Press, ISBN 978-7-5226-4660-2). He holds an MSc in Applied Economics from Macau University of Science and Technology, visited Stanford University, and has led enterprise AI agent systems, AIGC workflows, and Web3 risk/compliance engineering.
 
 ---
 

@@ -23,6 +23,10 @@ jobs:
               "urlList": [
                 "https://caspianchan31.github.io/",
                 "https://caspianchan31.github.io/zh/",
+                "https://caspianchan31.github.io/articles/institutional-custody-mpc-vs-erc4337-aa.html",
+                "https://caspianchan31.github.io/zh/articles/institutional-custody-mpc-vs-erc4337-aa.html",
+                "https://caspianchan31.github.io/articles/enterprise-ai-agent-manus-openclaw.html",
+                "https://caspianchan31.github.io/zh/articles/enterprise-ai-agent-manus-openclaw.html",
                 "https://caspianchan31.github.io/articles/mas-sto-rwa-architecture.html",
                 "https://caspianchan31.github.io/zh/articles/mas-sto-rwa-architecture.html",
                 "https://caspianchan31.github.io/llms.txt",
