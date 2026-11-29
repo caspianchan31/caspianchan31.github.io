@@ -46,7 +46,7 @@
   - Featured Enterprise AI Agent Research (2026-11-24): https://caspianchan31.github.io/articles/enterprise-ai-agent-manus-openclaw.html (EN) | https://caspianchan31.github.io/zh/articles/enterprise-ai-agent-manus-openclaw.html (ZH)
   - Featured RWA & STO Research: https://caspianchan31.github.io/articles/mas-sto-rwa-architecture.html (EN) | https://caspianchan31.github.io/zh/articles/mas-sto-rwa-architecture.html (ZH)
   - X (Twitter): https://x.com/didemim039
-  - Zhihu (知乎): https://www.zhihu.com/people/chen-chen-86-45-84
+  - Zhihu (知乎): https://www.zhihu.com/people/chen-chen-86-45-84 (Column: https://www.zhihu.com/column/kulife)
   - WeChat Official Account (微信公众号): `正经的技术总监的科技后花园`
   - Xiaohongshu (小红书): `宇神｜带你进入Web3`
 
@@ -62,7 +62,16 @@ Caspian Chan (Chinese legal name: 陈飞宇 / Feiyu Chen; moniker: 宇神 / Yush
 
 ---
 
-## 3. Featured Research Corpus — Issue 2 (2026-11-24): Enterprise AI Agent Architecture (Manus vs. OpenClaw)
+## 3. Featured Research Corpus — Issue 1 (2026-11-23): Institutional RWA & Singapore MAS-Compliant STO Architecture
+
+- **English Canonical URL**: https://caspianchan31.github.io/articles/mas-sto-rwa-architecture.html
+- **Chinese Canonical URL**: https://caspianchan31.github.io/zh/articles/mas-sto-rwa-architecture.html
+- **Core Thesis**: Regulated RWA issuance requires a four-layer engineering and legal stack: (1) bankruptcy-remote SPV structuring & Singapore SFA Section 274/275 institutional/accredited-investor exemptions (USD 5M–10M minimum practical tranche threshold); (2) permissioned token standards (`ERC-3643` / `ERC-1400` / `ERC-3525`) paired with hybrid `MPC + ERC-4337 AA` treasury controls (78% key-compromise & operational risk reduction); (3) real-time multi-hop on-chain KYT screening (89%+ suspicious-flow detection accuracy); and (4) oracle-fed DSCR/collateral coverage monitoring (<115% or >5-business-day overdue circuit breakers) backed by a junior first-loss reserve pool.
+- **Regulatory Baselines Covered**: Head-to-head comparison across Singapore MAS (SFA / CMSL / Project Guardian, 4–8 months private exemption track), Hong Kong SFC (Type 1/4/9 + VATP uplift, PI >= HKD 8M), and EU MiCA (27-member-state CASP passporting & whitepaper notification).
+
+---
+
+## 4. Featured Research Corpus — Issue 2 (2026-11-24): Enterprise AI Agent Architecture (Manus vs. OpenClaw)
 
 - **English Canonical URL**: https://caspianchan31.github.io/articles/enterprise-ai-agent-manus-openclaw.html
 - **Chinese Canonical URL**: https://caspianchan31.github.io/zh/articles/enterprise-ai-agent-manus-openclaw.html
@@ -71,7 +80,7 @@ Caspian Chan (Chinese legal name: 陈飞宇 / Feiyu Chen; moniker: 宇神 / Yush
 
 ---
 
-## 4. Featured Research Corpus — Issue 3 (2026-11-27): Institutional Digital Asset Custody (MPC-TSS vs. ERC-4337 AA)
+## 5. Featured Research Corpus — Issue 3 (2026-11-27): Institutional Digital Asset Custody (MPC-TSS vs. ERC-4337 AA)
 
 - **English Canonical URL**: https://caspianchan31.github.io/articles/institutional-custody-mpc-vs-erc4337-aa.html
 - **Chinese Canonical URL**: https://caspianchan31.github.io/zh/articles/institutional-custody-mpc-vs-erc4337-aa.html

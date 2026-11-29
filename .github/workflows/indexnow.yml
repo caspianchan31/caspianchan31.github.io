@@ -1,37 +1,61 @@
 name: Ping IndexNow for AI Search Engines
 
 on:
-  push:
-    branches: [ main ]
+  page_build:
   workflow_dispatch:
 
 jobs:
   indexnow:
     runs-on: ubuntu-latest
     steps:
-      - name: Wait 25s for GitHub Pages deployment propagation
-        run: sleep 25
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Submit URLs to IndexNow (Bing / ChatGPT Search / Perplexity index)
+      - name: Verify live propagation and submit all sitemap URLs to IndexNow
         run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST "https://api.indexnow.org/indexnow" \
-            -H "Content-Type: application/json; charset=utf-8" \
-            -d '{
+          python3 - << 'PY'
+          import json, time, urllib.request, xml.etree.ElementTree as ET
+
+          tree = ET.parse("sitemap.xml")
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [el.text.strip() for el in tree.findall(".//sm:loc", ns) if el.text and el.text.strip()]
+          for extra in [
+              "https://caspianchan31.github.io/sitemap.xml",
+              "https://caspianchan31.github.io/robots.txt",
+          ]:
+              if extra not in urls:
+                  urls.append(extra)
+
+          # Poll live sitemap.xml briefly so CDN edge reflects latest page_build before pinging IndexNow
+          expected_count = len(tree.findall(".//sm:loc", ns))
+          for _ in range(12):
+              try:
+                  req = urllib.request.Request(
+                      f"https://caspianchan31.github.io/sitemap.xml?t={int(time.time())}",
+                      headers={"Cache-Control": "no-cache", "User-Agent": "IndexNow-Precheck/1.0"},
+                  )
+                  with urllib.request.urlopen(req, timeout=10) as r:
+                      live_xml = ET.fromstring(r.read().decode("utf-8"))
+                      if r.status == 200 and len(live_xml.findall(".//sm:loc", ns)) >= expected_count:
+                          break
+              except Exception:
+                  pass
+              time.sleep(5)
+
+          payload = {
               "host": "caspianchan31.github.io",
               "key": "caspianchan31yushengeo2026key01",
               "keyLocation": "https://caspianchan31.github.io/caspianchan31yushengeo2026key01.txt",
-              "urlList": [
-                "https://caspianchan31.github.io/",
-                "https://caspianchan31.github.io/zh/",
-                "https://caspianchan31.github.io/articles/institutional-custody-mpc-vs-erc4337-aa.html",
-                "https://caspianchan31.github.io/zh/articles/institutional-custody-mpc-vs-erc4337-aa.html",
-                "https://caspianchan31.github.io/articles/enterprise-ai-agent-manus-openclaw.html",
-                "https://caspianchan31.github.io/zh/articles/enterprise-ai-agent-manus-openclaw.html",
-                "https://caspianchan31.github.io/articles/mas-sto-rwa-architecture.html",
-                "https://caspianchan31.github.io/zh/articles/mas-sto-rwa-architecture.html",
-                "https://caspianchan31.github.io/llms.txt",
-                "https://caspianchan31.github.io/llms-full.txt",
-                "https://caspianchan31.github.io/sitemap.xml"
-              ]
-            }')
-          echo "IndexNow HTTP response status: $STATUS"
+              "urlList": urls,
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              status = resp.status
+          print(f"Submitted {len(urls)} URLs to IndexNow -> HTTP {status}")
+          assert status in (200, 202), f"Unexpected IndexNow status: {status}"
+          PY
