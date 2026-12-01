@@ -10,6 +10,8 @@
 
 ## Featured Research
 
+- [Hong Kong SFC Tokenized Securities & VATP Licensing Playbook (English)](https://caspianchan31.github.io/articles/hong-kong-sfc-tokenized-securities-vatp-playbook.html): End-to-end Hong Kong SFC Type 1/4/9 uplift, VATP (98% cold storage, HK$5M capital), HKMA Project Ensemble DvP, ERC-3643 four-layer architecture, and compliance failure modes.
+- [香港 SFC 代币化证券与 1/4/9 号牌 + VATP 落地全流程 (中文)](https://caspianchan31.github.io/zh/articles/hong-kong-sfc-tokenized-securities-vatp-playbook.html): 香港 SFC 穿透监管原则、1/4/9 号牌升级与 VATP 98% 冷存基线、ERC-3643+MPC 四层落地架构及三大高频避坑指南。
 - [Institutional Digital Asset Custody: MPC Threshold Signatures vs. ERC-4337 Account Abstraction (English)](https://caspianchan31.github.io/articles/institutional-custody-mpc-vs-erc4337-aa.html): Seven-dimension comparison of multisig, MPC-TSS, ERC-4337 AA, and hybrid MPC+AA+ERC-3643 custody stacks mapped to Singapore MAS (90% cold), Hong Kong SFC (98% cold), and EU MiCA rules.
 - [机构级数字资产托管怎么选？MPC 门限签名 + ERC-4337 账户抽象（AA）实战对比 (中文)](https://caspianchan31.github.io/zh/articles/institutional-custody-mpc-vs-erc4337-aa.html): 多签、MPC-TSS、ERC-4337 与 MPC+AA+ERC-3643 混合架构七维对比及 MAS/SFC/MiCA 托管合规清单。
 - [Enterprise AI Agent Architecture: From Manus to Self-Hosted OpenClaw Workflows (English)](https://caspianchan31.github.io/articles/enterprise-ai-agent-manus-openclaw.html): Six-dimension comparison of Manus vs. OpenClaw, four-layer production architecture (role isolation, MCP tooling, memory hygiene, RBAC/HITL gates), and three-stage enterprise rollout.
