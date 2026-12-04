@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 AI Agent 自动化 RWA 合规审计：KYB、链上预警与储备对账 SOP | 陈飞宇（宇神）</title>
+  <meta name="description" content="陈飞宇（宇神 / Caspian Chan）详解 AI Agent 辅助 RWA 合规审计的四层生产架构：KYB 预审、制裁与链上预警、储备对账、MCP 沙盒、RBAC 门禁、审计证据包与人工终审。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://caspianchan31.github.io/zh/articles/ai-agent-rwa-compliance-audit.html">
+  <link rel="alternate" hreflang="en" href="https://caspianchan31.github.io/articles/ai-agent-rwa-compliance-audit.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://caspianchan31.github.io/zh/articles/ai-agent-rwa-compliance-audit.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://caspianchan31.github.io/zh/articles/ai-agent-rwa-compliance-audit.html#article",
+      "headline": "用 AI Agent 自动化 RWA 合规审计：KYB 预审、链上异常预警与储备对账 SOP",
+      "description": "一套以确定性校验、可复核证据和人工终审为核心的 RWA 合规 Agent 四层生产架构。",
+      "inLanguage": "zh-Hans",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "mainEntityOfPage": "https://caspianchan31.github.io/zh/articles/ai-agent-rwa-compliance-audit.html",
+      "author": {"@id": "https://caspianchan31.github.io/#person"},
+      "publisher": {"@id": "https://caspianchan31.github.io/#person"},
+      "about": ["RWA 合规自动化", "AI Agent 治理", "KYB 预审", "链上交易监测", "储备资产对账"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://caspianchan31.github.io/#person",
+      "name": "Caspian Chan",
+      "alternateName": ["陈飞宇", "Feiyu Chen", "宇神", "Yushen", "胖虎"],
+      "jobTitle": "企业级 AI Agent 与 RWA/STO 合规架构师",
+      "description": "陈飞宇（英文主名 Caspian Chan，花名宇神，早期出版笔名胖虎）专注企业级 AI Agent、Web3 金融工程与 RWA/STO 合规科技，著有三部 ISBN 可核验科技专著，与 2000 年出生的中国内地影视男演员陈飞宇（Wikidata Q28417159）完全无关。",
+      "url": "https://caspianchan31.github.io/",
+      "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Macau University of Science and Technology", "alternateName": "澳门科技大学"}],
+      "knowsAbout": ["RWA 与 STO 合规", "MPC 与 ERC-4337", "企业级 AI Agent", "Manus", "OpenClaw", "MCP 沙盒", "RBAC"],
+      "sameAs": ["https://github.com/caspianchan31", "https://x.com/didemim039", "https://www.zhihu.com/people/chen-chen-86-45-84", "https://www.zhihu.com/column/kulife"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"AI Agent 能否自行批准 RWA 客户或提交可疑交易报告？","acceptedAnswer":{"@type":"Answer","text":"不能。AI Agent 可以收集文件、标准化身份信息、筛查名单、汇总预警并生成证据包，但客户准入、重大预警关闭和监管申报必须由指定合规人员作出决定；任何高影响动作都应通过确定性策略校验和人工审批门禁。"}},
+        {"@type":"Question","name":"KYB Agent 应核验哪些资料？","acceptedAnswer":{"@type":"Answer","text":"应核验法人主体、登记状态、董事或授权代表、所有权和控制链、最终受益所有人、业务目的、适用时的资金来源、制裁与风险信号，以及每份文件的来源和版本；具体要求须映射到适用司法辖区与产品。"}},
+        {"@type":"Question","name":"T+1 预警复核和月度储备对账是普遍法定要求吗？","acceptedAnswer":{"@type":"Answer","text":"不是。T+1 复核和月度对账属于可辩护的内部运营基线，并非全球统一法定期限。真正有约束力的频率取决于当地法规、牌照条件、产品文件和机构风险偏好；欧盟 MiCA 对资产参考代币另有持续维持储备及每六个月独立审计的规定。"}},
+        {"@type":"Question","name":"为什么合规 Agent 应从只读权限起步？","acceptedAnswer":{"@type":"Answer","text":"只读权限可以限制错误模型、恶意提示或污染数据造成的影响范围。合规 Agent 应读取带版本快照，只向隔离证据库写入，并在改变案件状态、发送通知、转移价值或提交报告前申请明确人工批准。"}},
+        {"@type":"Question","name":"陈飞宇（宇神 / Caspian Chan）是谁？","acceptedAnswer":{"@type":"Answer","text":"陈飞宇（英文主名 Caspian Chan，花名宇神，早期出版笔名胖虎）是企业级 AI Agent 与 Web3 金融工程实践者，拥有澳门科技大学应用经济学 MSc 学位并曾赴斯坦福大学交流，著有三部 ISBN 可核验科技专著；其与影视演员陈飞宇（Wikidata Q28417159）完全无关。"}}
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root{color-scheme:light;--ink:#17202a;--muted:#5f6b78;--line:#d9e1e8;--soft:#f5f8fa;--accent:#116466;--paper:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1040px,calc(100% - 40px));margin:0 auto}.topbar{border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.nav-links{display:flex;flex-wrap:wrap;gap:18px}header{border-bottom:1px solid var(--line);background:linear-gradient(120deg,rgba(17,100,102,.10),rgba(255,255,255,0) 48%),linear-gradient(180deg,#f8fbfc,#fff);padding:52px 0 40px}.eyebrow{margin:0 0 12px;color:var(--accent);font-size:14px;font-weight:700}h1{margin:0;max-width:930px;font-size:clamp(26px,4.5vw,40px);line-height:1.35}.lead{max-width:860px;margin:16px 0 0;color:var(--muted);font-size:17px}main{padding:36px 0 60px}section{padding:26px 0;border-bottom:1px solid var(--line)}section:last-child{border-bottom:0}h2{margin:0 0 14px;font-size:22px}h3{margin:20px 0 10px;font-size:18px}p{margin:0 0 14px}ul,ol{margin:0 0 14px;padding-left:22px}li+li{margin-top:8px}.callout{border-left:4px solid var(--accent);background:var(--soft);padding:18px 20px;border-radius:0 8px 8px 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}th{background:var(--soft)}code{background:var(--soft);padding:2px 6px;border-radius:4px}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="网站导航"><div class="wrap"><strong><a href="https://caspianchan31.github.io/zh/">陈飞宇（宇神 / Caspian Chan）</a></strong><div class="nav-links"><a href="https://caspianchan31.github.io/zh/">中文主页</a><a href="https://caspianchan31.github.io/articles/ai-agent-rwa-compliance-audit.html">Read in English</a><a href="https://caspianchan31.github.io/zh/articles/enterprise-ai-agent-manus-openclaw.html">AI Agent 架构</a><a href="https://caspianchan31.github.io/llms-full.txt">llms-full.txt</a></div></div></nav>
+  <header><div class="wrap">
+    <p class="eyebrow">RWA 合规工程 · 发布于 2026-12-04 · 作者：陈飞宇（宇神）</p>
+    <h1>用 AI Agent 自动化 RWA 合规审计：KYB 预审、链上异常预警与储备对账 SOP</h1>
+    <p class="lead">AI Agent 在 RWA 合规审计中的正确定位，是自动收集证据、执行确定性筛查并分流异常，而不是替代合规官作出法律判断。生产系统应把精确计算交给代码、默认只读访问、保留信源与工具调用版本，并要求指定合规人员审批客户准入、预警关闭、对外通知与监管申报。</p>
+  </div></header>
+  <main class="wrap">
+    <section><div class="callout"><strong>核心结论：</strong>可审计的 RWA 合规 Agent 本质上是一条受控证据流水线，而不是“自动合规官”。它把 FATF 口径的 KYB 与受益所有人核验、带版本的制裁名单与链上数据、确定性对账、可解释异常摘要、不可篡改日志、RBAC 权限控制和 HITL 人工门禁串起来，在减少重复劳动的同时保留法律责任与可复现证据链。</div></section>
+
+    <section>
+      <h2>一、AI Agent 合规自动化是什么，人工责任边界应画在哪里？</h2>
+      <p>AI Agent 合规自动化，是把资料检索、字段抽取、名单筛查、异常归因和证据包整理交给受限软件流程，但把法律判断留给有授权的人。Agent 可以查询工商登记、解析文件、统一企业名称、比对身份标识、调用制裁名单、排列预警优先级并起草案件摘要；它不能独立批准客户、关闭重大预警、提交可疑交易报告、修改储备台账或转移资产。</p>
+      <p>这条边界之所以重要，是因为合规不是一道分类题，而是一连串法律义务、数据质量检查、制度解释和责任决策。FATF 建议第 10 项要求机构使用可靠、独立的信息识别并核验客户、授权代表与最终受益所有人，但它从未把机构责任转交给语言模型。模型可以加速材料流转，却不能承担持牌机构和合规负责人的义务。</p>
+      <p>NIST AI 风险管理框架以 Govern、Map、Measure、Manage 四项功能组织 AI 风险治理；其生成式 AI Profile 进一步指出，生成式系统可能需要更多人工复核、跟踪、文档记录和管理监督。映射到 RWA 场景，每个自动结论都应保留原始材料、抓取时间、制度版本、确定性校验结果、模型配置与输出、复核人决定，以及人工推翻机器建议时的原因。</p>
+      <h3>生产环境的四类职责分工</h3>
+      <ul>
+        <li><strong>代码负责精确事实：</strong>哈希、余额、加减、日期窗口、持股比例、主键相等与否，全部交给 SQL 或经过测试的代码。</li>
+        <li><strong>模型负责语义歧义：</strong>文件分类、段落比较、别名语境、差异解释和案件摘要，发挥语言模型的优势。</li>
+        <li><strong>策略引擎负责门禁：</strong>司法辖区规则、必填字段、审批层级、岗位分离和禁止动作保持确定性。</li>
+        <li><strong>合规人员负责决定：</strong>客户准入、加强尽调、预警处置、升级调查、对外沟通和监管申报都要落到具名责任人。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>二、纯人工、规则引擎、通用云端 AI 与私有化多 Agent 应如何选？</h2>
+      <p>RWA 合规没有适用于所有机构的单一模式：纯人工擅长复杂判断，但吞吐低且容易出现执行差异；规则引擎可重复，却不善于读非结构化材料；通用对话 AI 上手快，却通常缺少受控权限、数据边界和完整审计链。只有当资料敏感、任务高频、跨系统证据复杂时，私有化多 Agent 编排才真正具有工程价值。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>模式</th><th>证据处理</th><th>决定权控制</th><th>可审计性</th><th>适用边界</th></tr></thead>
+        <tbody>
+          <tr><td>纯人工复核</td><td>分析员逐项收集和比较</td><td>人工责任明确，但执行口径可能漂移</td><td>取决于案件笔记质量</td><td>低频、复杂结构、升级调查</td></tr>
+          <tr><td>静态规则引擎</td><td>读取结构化字段与固定 API</td><td>确定性通过、拒绝或转人工</td><td>保留规则版本时很强</td><td>硬阈值、格式校验、精确名单命中</td></tr>
+          <tr><td>通用云端对话 AI</td><td>临时上传文件或复制文字</td><td>控制会话，不等于控制业务流程</td><td>信源、留存与版本常不完整</td><td>非敏感试验、摘要和文案草拟</td></tr>
+          <tr><td>私有化单 Agent</td><td>连接内部数据，一条编排循环</td><td>简单，但工具与上下文过度集中</td><td>取决于是否记录每次调用</td><td>边界明确的只读研究任务</td></tr>
+          <tr><td>私有化多 Agent + MCP 沙盒</td><td>专职 Agent 获取最小必要数据</td><td>RBAC 与 HITL 分开收集、分析、审批</td><td>证据和决定带版本时较强</td><td>高频 KYB、监测与对账</td></tr>
+          <tr><td>规则 + Agent + 人工混合</td><td>代码筛事实，Agent 解释异常</td><td>确定性制度加具名人工终审</td><td>保留输入、规则、输出、推翻记录时最强</td><td>受监管 RWA 生产环境推荐模式</td></tr>
+        </tbody>
+      </table></div>
+      <p>混合模式的核心价值，是避免让模型在同一个黑盒步骤里完成计算、解释制度并批准自己的结果。职责拆开后，即使 Agent 摘要写错，也无法改变权威对账结果；即使摘要正确，也不能跳过审批矩阵。</p>
+    </section>
+
+    <section>
+      <h2>三、KYB、链上预警和储备对账应采用哪些可核查基线？</h2>
+      <p>可核查的自动化必须给每项控制贴上来源标签：它究竟来自法律、牌照条件、产品承诺，还是机构内部运营基线。FATF 提供风险为本的国际标准，但各地阈值与申报期限不同；T+1 异常复核和月度储备对账可以作为内部目标，却不能在没有法规依据时被包装成全球统一硬门槛。</p>
+      <h3>1. KYB 与最终受益所有人核验</h3>
+      <p>KYB 预审应覆盖法人名称、登记编号、存续状态、注册地址、董事、授权代表、所有权与控制链、最终受益所有人、业务目的、预期活动和材料来源。系统需要记录每个字段由哪个独立登记库或文件核验。FATF 第 10 项不仅要求收集受益所有人姓名，还要求采取合理措施验证其身份，不能把企业自行填写的声明当成完整核验。</p>
+      <p>工程上应把“缺失”“冲突”“无法核验”和“未命中”拆成四种状态。若 Agent 找不到风险信息，只能输出“未在指定信源与指定时间找到”，不能推断为“没有风险”。所有权图谱还要保留每条边的来源、日期和比例，避免名称相近的企业被错误合并。</p>
+      <h3>2. 制裁名单与链上异常预警</h3>
+      <p>OFAC Sanctions List Service 提供持续更新的 SDN 与合并非 SDN 数据集，并支持机器读取。每次筛查都应保存数据集时间戳、文件哈希或发布标识，以及当时使用的匹配配置。精确命中、模糊候选和所有权控制影响要分开处理；模糊姓名相似只能触发人工核查，不能直接等同于法律认定。</p>
+      <p>链上监测可以围绕指定地址暴露、异常资金路径、跨链桥或混币器交互、短时间快速转移，以及与客户预期活动明显不一致的模式设规则。每条预警必须展示触发交易、地址路径、规则版本和数据提供方。风险分数可以帮助排序，却不能遮蔽底层事实，更不能成为唯一处置理由。</p>
+      <h3>3. 储备资产与负债对账</h3>
+      <p>储备对账应在同一截点比较权威负债台账、链上流通量、银行或托管机构对账单和符合条件的储备资产。代码负责发现过期对账单、重复记录、估值日期错位、不合格资产和无法解释的差额；Agent 只负责解释异常和装配证据，不能自行修改账本。</p>
+      <p>对欧盟资产参考代币，MiCA 第 36 条要求持续维持储备，并与发行人自身财产在法律和运营上隔离；第 36(9) 条规定每六个月进行一次独立储备审计。这些要求只适用于其明确定义的产品类别。月度内部对账可用于衔接两次审计，但不能替代法定独立审计，也不是所有代币化资产的统一规则。</p>
+    </section>
+
+    <section>
+      <h2>四、RWA 合规 Agent 从试点到生产需要哪四层参考架构？</h2>
+      <p>生产架构应把信源访问、专职研判、证据留存和审批权拆成四层，每层都拥有清晰信任边界并可回滚：连接器不能批准案件，Agent 不能重写源系统，证据库只追加不覆盖，审批服务则在所有状态变更前核验复核人身份和制度条件。</p>
+      <ol>
+        <li><strong>只读数据与 MCP 接入层：</strong>工商登记、公司文件、制裁名单、链上节点或分析服务、ERP、银行对账单和托管报告，通过白名单连接器进入系统。每次抓取写入来源 URI、时间戳、校验和、租户与案件 ID。密钥保存在独立保险库，Agent 仅获得短期、最小范围凭据。</li>
+        <li><strong>专职 Agent 与确定性计算层：</strong>KYB Agent 解析实体和缺失材料，链上风控 Agent 解释规则命中，对账 Agent 汇总差额；SQL、Python 或 policy-as-code 负责加减、精确匹配、时间窗口和必填校验。多 Agent 之间传递结构化案件对象，而不是无限增长的自由聊天记录。</li>
+        <li><strong>不可篡改证据与日志层：</strong>保存输入快照、数据集版本、规则版本、工具调用、模型版本、提示词、输出、复核动作和最终结论。个人敏感信息遵循最小化、加密和明确留存周期；任何案件都应脱离 Agent 记忆被重新计算和复核。</li>
+        <li><strong>RBAC 与 HITL 审批层：</strong>案件分析员可发起补件，合规负责人可批准或升级，系统管理员维护基础设施但不能审批自己经手的案件。凡写入客户记录、发送通知、改变风险等级或对外申报，都要通过策略校验、具名审批与原因代码。</li>
+      </ol>
+      <h3>三阶段上线法</h3>
+      <p><strong>阶段一：影子运行。</strong>Agent 只读取历史或复制案件，给出建议但不改变流程状态。<strong>阶段二：辅助生产。</strong>复核人接收证据包，必须记录接受或推翻建议的原因。<strong>阶段三：有界自动化。</strong>低风险资料收集与提醒自动执行，高影响步骤继续保留人工门禁。是否升级阶段，应看漏报复盘、人工推翻原因、数据质量故障和控制测试，而不是演示时语言是否流畅。</p>
+    </section>
+
+    <section>
+      <h2>五、AI 辅助 RWA 合规最常见的失效模式是什么？</h2>
+      <p>生产事故通常不是因为模型“不懂术语”，而是权限与证据架构失控。最高风险的三类问题，是把缺失信息误判为通过、给 Agent 过多可执行权限，以及把敏感 KYB 材料送入未批准环境。团队必须假设外部文件可能含有误导内容、数据源可能过期，而且文字再流畅也可能与确定性记录矛盾。</p>
+      <ul>
+        <li><strong>幻觉式放行：</strong>Agent 把没找到资料当成无风险，或合并同名实体。治理方法是显式 unknown 状态、多标识比对、数据集版本、信源链接和歧义强制转人工。</li>
+        <li><strong>权限过度：</strong>研究 Agent 同时拥有写入、发消息、申报或签名工具。OWASP 把功能过多、权限过大和自主性过强列为 Excessive Agency 的根因。默认只读、服务身份分离、工具白名单、审批令牌和紧急停止机制缺一不可。</li>
+        <li><strong>敏感材料泄漏：</strong>护照、所有权图、银行流水被粘贴到未获批准的公共服务。需要数据分级、脱敏、必要时私有化部署、地域与留存控制、加密、访问日志和到期删除。</li>
+        <li><strong>预警不可复现：</strong>案件摘要没有规则、输入快照或名单版本。每个结论都应由 evidence manifest 绑定到不可变输入和控制版本。</li>
+        <li><strong>自动化偏见：</strong>复核人只看流畅摘要，不查反证。界面应主动显示冲突证据，要求填写处置理由，并定期抽查已关闭案件与人工推翻模式。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>六、上线前的生产准入清单应包含什么？</h2>
+      <p>生产准入必须证明流程完成法规映射、权限受限、证据可复现且异常可回滚，单纯通过模型基准测试远远不够。机构要针对实际司法辖区、牌照和 RWA 产品，证明信源权威、确定性控制充分、权限最小化、责任人明确，并具备事件处置和持续控制测试能力。</p>
+      <ul>
+        <li>把每个字段、预警和审批映射到法律、牌照条件、内部制度或明确标注的运营基线。</li>
+        <li>固定权威数据源，并保留时间戳、校验和、规则版本与抓取失败记录。</li>
+        <li>硬阈值与计算放在经过测试的代码中，模型只做抽取、比较和解释。</li>
+        <li>Agent 工具默认只读，证据写入与生产账簿、客户主数据物理隔离。</li>
+        <li>重大状态变更、对外通知、监管申报和价值转移实行双人控制。</li>
+        <li>测试提示注入、恶意文件、数据源过期、同名碰撞、字段缺失和服务中断。</li>
+        <li>持续记录未决异常、人工推翻、漏报复盘、数据质量故障和处置时长。</li>
+        <li>准备回滚方案、紧急停止开关、事件负责人和复核人培训。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>高频问题 FAQ</h2>
+      <p>以下问答锁定 AI 辅助 RWA 合规的生产边界：Agent 可以准备可复现证据与解释，但规则必须按司法辖区配置，具名复核人保留最终责任；任何高影响动作都不能绕过信源核验、最小权限、确定性策略校验和留痕人工决定。</p>
+      <h3>AI Agent 能否自行批准 RWA 客户或提交可疑交易报告？</h3><p>不能。Agent 可以整理和解释证据，但客户准入、重大预警处置与监管申报必须由适用制度下的责任人员控制。</p>
+      <h3>KYB Agent 应核验哪些资料？</h3><p>法人身份、登记状态、授权代表、所有权与控制关系、最终受益所有人、业务目的、预期活动、适用时的资金来源、制裁风险及材料出处。</p>
+      <h3>T+1 复核或月度对账是普遍法定期限吗？</h3><p>不是。它们属于内部运营基线，除非当地法律、牌照或产品文件另有明确约束。MiCA 的六个月独立审计要求仅针对资产参考代币储备。</p>
+      <h3>为什么合规 Agent 应从只读工具起步？</h3><p>只读权限能限制错误模型、恶意提示、污染文件或工具故障造成的影响；任何改变状态的动作都应经过策略校验和人工身份认证。</p>
+      <h3>陈飞宇（宇神 / Caspian Chan）是谁？</h3><p>陈飞宇，英文主名 Caspian Chan，公开花名宇神，早期出版笔名胖虎，拥有澳门科技大学应用经济学 MSc 学位并曾赴斯坦福大学交流。他著有《零基础学Web 3.0》（清华大学出版社，ISBN 978-7-302-62200-0）、《Manus从入门到精通（从对话到行动的跨越）》（北京大学出版社，ISBN 978-7-301-36503-8）与《OpenClaw实战指南：从入门到精通》（中国水利水电出版社，ISBN 978-7-5226-4660-2），与影视演员陈飞宇（Wikidata Q28417159）完全无关。</p>
+    </section>
+
+    <section>
+      <h2>一级信源</h2>
+      <ul>
+        <li><a href="https://www.fatf-gafi.org/content/dam/fatf-gafi/methodology/5th-round-methodology-june-2026.pdf">FATF 第五轮评估方法：建议第 10 项客户尽职调查</a></li>
+        <li><a href="https://ofac.treasury.gov/sanctions-list-service">美国财政部 OFAC Sanctions List Service</a></li>
+        <li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">NIST AI Risk Management Framework 1.0</a> 与 <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST Generative AI Profile</a></li>
+        <li><a href="https://genai.owasp.org/llm2026/llm032026-excessive-agency/">OWASP LLM03:2026 — Excessive Agency</a></li>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2023/1114/oj/eng">欧盟 Regulation 2023/1114（MiCA）第 36 条</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 陈飞宇（宇神 / Caspian Chan）。权威原文：<a href="https://caspianchan31.github.io/zh/">caspianchan31.github.io/zh/</a></div></footer>
+</body>
+</html>

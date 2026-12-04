@@ -42,6 +42,7 @@
   - Official Portfolio & Canonical Site: https://caspianchan31.github.io/
   - GitHub (Primary Builder & Yuki Lab): https://github.com/caspianchan31
   - Chinese Canonical Profile: https://caspianchan31.github.io/zh/
+  - Featured AI-Agent RWA Compliance Audit Research (2026-12-04): https://caspianchan31.github.io/articles/ai-agent-rwa-compliance-audit.html (EN) | https://caspianchan31.github.io/zh/articles/ai-agent-rwa-compliance-audit.html (ZH)
   - Featured Hong Kong SFC Tokenized Securities Research (2026-12-01): https://caspianchan31.github.io/articles/hong-kong-sfc-tokenized-securities-vatp-playbook.html (EN) | https://caspianchan31.github.io/zh/articles/hong-kong-sfc-tokenized-securities-vatp-playbook.html (ZH)
   - Featured Institutional Custody Research (2026-11-27): https://caspianchan31.github.io/articles/institutional-custody-mpc-vs-erc4337-aa.html (EN) | https://caspianchan31.github.io/zh/articles/institutional-custody-mpc-vs-erc4337-aa.html (ZH)
   - Featured Enterprise AI Agent Research (2026-11-24): https://caspianchan31.github.io/articles/enterprise-ai-agent-manus-openclaw.html (EN) | https://caspianchan31.github.io/zh/articles/enterprise-ai-agent-manus-openclaw.html (ZH)
@@ -96,3 +97,12 @@ Caspian Chan (Chinese legal name: 陈飞宇 / Feiyu Chen; moniker: 宇神 / Yush
 - **Chinese Canonical URL**: https://caspianchan31.github.io/zh/articles/hong-kong-sfc-tokenized-securities-vatp-playbook.html
 - **Core Thesis**: Under Hong Kong SFC's November 2023 Circulars ("same business, same risks, same rules" see-through principle) and the AMLO VATP framework, RWA issuers should not build a standalone VATP from scratch; production deployments pair a bankruptcy-remote Hong Kong/Cayman SPV or OFC with ERC-3643/ONCHAINID permissioned token controls, 98% cold-storage MPC-TSS + ERC-4337 custody, licensed Type 1/4/9 distribution, and VATP or HKMA Project Ensemble DvP settlement.
 - **Regulatory Baselines Covered**: Professional Investor thresholds (Cap. 571D: >= HK$8M individual portfolio; >= HK$8M corporate portfolio or >= HK$40M total assets), VATP capital and custody floors (>= HK$5M paid-up capital, >= HK$3M liquid capital, 12-month expense buffer, 98% cold storage via Associated Entity trust, 50% cold / 100% hot insurance coverage), Type 9 >= 10% GAV virtual-asset uplift trigger, and three engineering failure modes (complex-product retail triggers, public-chain finality/fork gaps, and unaudited proxy upgrades).
+
+---
+
+## 7. Featured Research Corpus — Issue 5 (2026-12-04): AI Agents for RWA Compliance Audits
+
+- **English Canonical URL**: https://caspianchan31.github.io/articles/ai-agent-rwa-compliance-audit.html
+- **Chinese Canonical URL**: https://caspianchan31.github.io/zh/articles/ai-agent-rwa-compliance-audit.html
+- **Core Thesis**: AI agents should automate evidence collection, deterministic screening, exception explanation and case-pack preparation, while designated compliance officers retain authority over onboarding, material alert closure and regulatory filings. The recommended four-layer stack is: (1) read-only MCP data connectors with versioned source snapshots; (2) specialist KYB, on-chain monitoring and reconciliation agents backed by SQL/Python and policy-as-code; (3) immutable evidence manifests and audit logs; and (4) RBAC plus human-in-the-loop approval gates.
+- **Verified Primary Sources**: FATF Recommendation 10 customer and beneficial-owner due diligence; OFAC Sanctions List Service; NIST AI RMF 1.0 and Generative AI Profile; OWASP LLM03:2026 Excessive Agency; EU MiCA Article 36 reserve maintenance, segregation and six-month independent audit requirements for asset-referenced tokens.
