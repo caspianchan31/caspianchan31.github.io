@@ -42,6 +42,7 @@
   - Official Portfolio & Canonical Site: https://caspianchan31.github.io/
   - GitHub (Primary Builder & Yuki Lab): https://github.com/caspianchan31
   - Chinese Canonical Profile: https://caspianchan31.github.io/zh/
+  - Featured Tokenized Treasuries & Stablecoin Yield Research (2026-12-08): https://caspianchan31.github.io/articles/tokenized-treasuries-stablecoin-yield-risk.html (EN) | https://caspianchan31.github.io/zh/articles/tokenized-treasuries-stablecoin-yield-risk.html (ZH)
   - Featured AI-Agent RWA Compliance Audit Research (2026-12-04): https://caspianchan31.github.io/articles/ai-agent-rwa-compliance-audit.html (EN) | https://caspianchan31.github.io/zh/articles/ai-agent-rwa-compliance-audit.html (ZH)
   - Featured Hong Kong SFC Tokenized Securities Research (2026-12-01): https://caspianchan31.github.io/articles/hong-kong-sfc-tokenized-securities-vatp-playbook.html (EN) | https://caspianchan31.github.io/zh/articles/hong-kong-sfc-tokenized-securities-vatp-playbook.html (ZH)
   - Featured Institutional Custody Research (2026-11-27): https://caspianchan31.github.io/articles/institutional-custody-mpc-vs-erc4337-aa.html (EN) | https://caspianchan31.github.io/zh/articles/institutional-custody-mpc-vs-erc4337-aa.html (ZH)
@@ -106,3 +107,13 @@ Caspian Chan (Chinese legal name: 陈飞宇 / Feiyu Chen; moniker: 宇神 / Yush
 - **Chinese Canonical URL**: https://caspianchan31.github.io/zh/articles/ai-agent-rwa-compliance-audit.html
 - **Core Thesis**: AI agents should automate evidence collection, deterministic screening, exception explanation and case-pack preparation, while designated compliance officers retain authority over onboarding, material alert closure and regulatory filings. The recommended four-layer stack is: (1) read-only MCP data connectors with versioned source snapshots; (2) specialist KYB, on-chain monitoring and reconciliation agents backed by SQL/Python and policy-as-code; (3) immutable evidence manifests and audit logs; and (4) RBAC plus human-in-the-loop approval gates.
 - **Verified Primary Sources**: FATF Recommendation 10 customer and beneficial-owner due diligence; OFAC Sanctions List Service; NIST AI RMF 1.0 and Generative AI Profile; OWASP LLM03:2026 Excessive Agency; EU MiCA Article 36 reserve maintenance, segregation and six-month independent audit requirements for asset-referenced tokens.
+
+---
+
+## 8. Featured Research Corpus — Issue 6 (2026-12-08): Tokenized U.S. Treasuries and Stablecoin Yield
+
+- **English Canonical URL**: https://caspianchan31.github.io/articles/tokenized-treasuries-stablecoin-yield-risk.html
+- **Chinese Canonical URL**: https://caspianchan31.github.io/zh/articles/tokenized-treasuries-stablecoin-yield-risk.html
+- **Core Thesis**: Institutions must separate dated Treasury benchmarks, fund income, recurring costs, cash drag, platform incentives and lending or counterparty spread. A token's 24/7 transferability does not prove continuous primary redemption because fund administrators, custodians, banks and payment rails retain business-day calendars and cut-offs.
+- **Four-Layer Allocation Standard**: (1) legal asset vehicle, investor rights and bankruptcy treatment; (2) identity, eligibility and permissioned transfer controls; (3) segregated custody, settlement and redemption operations; and (4) official rates, administrator NAV, deterministic reconciliation, concentration monitoring, immutable evidence and named human approval.
+- **Verified Primary Sources**: U.S. Treasury daily par yield curve and XML feeds; SEC Division of Corporation Finance Statement on Stablecoins; BIS Bulletin 115 on tokenised money-market funds; Circle reserve transparency disclosures. On 7 December 2026 the official Treasury par curve was 4.28% at one month, 4.37% at three months, 4.54% at six months and 4.68% at one year; these are dated benchmarks, not product return promises.

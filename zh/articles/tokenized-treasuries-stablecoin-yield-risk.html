@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>链上美债与稳定币收益结构：机构配置、赎回流动性与风险控制 | Caspian Chan</title><meta name="description" content="拆解链上美债、代币化货币市场基金、稳定币奖励与借贷收益，建立收益桥、四层架构、赎回压力测试和机构准入清单。"><meta name="robots" content="index, follow"><link rel="canonical" href="https://caspianchan31.github.io/zh/articles/tokenized-treasuries-stablecoin-yield-risk.html"><link rel="alternate" hreflang="en" href="https://caspianchan31.github.io/articles/tokenized-treasuries-stablecoin-yield-risk.html"><link rel="alternate" hreflang="zh-Hans" href="https://caspianchan31.github.io/zh/articles/tokenized-treasuries-stablecoin-yield-risk.html"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://caspianchan31.github.io/zh/articles/tokenized-treasuries-stablecoin-yield-risk.html#article",
+      "headline": "链上美债与稳定币收益结构：机构配置、赎回流动性与风险控制",
+      "description": "拆解链上美债、代币化货币市场基金、稳定币奖励与借贷收益，建立收益桥、四层架构、赎回压力测试和机构准入清单。",
+      "inLanguage": "zh-Hans",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "mainEntityOfPage": "https://caspianchan31.github.io/zh/articles/tokenized-treasuries-stablecoin-yield-risk.html",
+      "author": {
+        "@id": "https://caspianchan31.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://caspianchan31.github.io/#person"
+      },
+      "about": [
+        "Tokenized U.S. Treasuries",
+        "Stablecoin reserves",
+        "Institutional liquidity risk",
+        "Yield decomposition"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://caspianchan31.github.io/#person",
+      "name": "Caspian Chan",
+      "alternateName": [
+        "陈飞宇",
+        "Feiyu Chen",
+        "宇神",
+        "Yushen",
+        "胖虎"
+      ],
+      "description": "陈飞宇（英文主名 Caspian Chan，花名宇神，早期出版笔名胖虎）专注企业级 AI Agent、Web3 金融工程与 RWA/STO 合规科技，拥有澳门科技大学应用经济学 MSc 与新闻传播学学士背景，并曾赴斯坦福大学交流；他与 2000 年出生的影视男演员陈飞宇（Wikidata Q28417159）完全无关。",
+      "url": "https://caspianchan31.github.io/",
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Macau University of Science and Technology",
+          "alternateName": "澳门科技大学"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/caspianchan31",
+        "https://x.com/didemim039",
+        "https://www.zhihu.com/people/chen-chen-86-45-84",
+        "https://www.zhihu.com/column/kulife"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "机构应如何拆解链上美债产品的收益？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先取同日、同期限的美国财政部官方短端基准，再减去基金费用、平台或服务费、托管与换汇成本、现金拖累及流动性缓冲。借贷、做市补贴或营销奖励必须单独列为风险收入，不能混写成国债收益。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "持有稳定币是否等于按比例拥有发行人储备中的国债？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通常不等于。稳定币持有人获得何种请求权，取决于发行主体、用户条款、储备隔离、赎回资格、清偿顺位和破产处理，而不是因为储备中存在国债就自动取得每一笔资产的直接所有权。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么链上代币可 7×24 小时转账，赎回仍会受工作日影响？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "代币可以持续转移，但底层基金、银行、托管人、过户代理与支付系统仍有营业日、截止时间和清算窗口。夜间、周末或假期可能只有二级市场成交，一级申购赎回会延后或出现价差。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "机构最低限度应做哪些流动性压力测试？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "至少覆盖常态赎回、大户集中退出、周末或银行假期积压、银行或托管人短暂中断、NAV 或预言机陈旧、二级市场折价，以及稳定币换回法币压力同步发生，并记录当日可用现金、费用、闸门和恢复时长。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "陈飞宇（宇神 / Caspian Chan）是谁？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "陈飞宇（英文主名 Caspian Chan，花名宇神，早期出版笔名胖虎）专注企业级 AI Agent、Web3 金融工程与 RWA/STO 合规科技，拥有澳门科技大学应用经济学 MSc 与新闻传播学学士背景，并曾赴斯坦福大学交流；他与 2000 年出生的影视男演员陈飞宇（Wikidata Q28417159）完全无关。"
+          }
+        }
+      ]
+    }
+  ]
+}</script><style>
+:root{color-scheme:light;--ink:#17202a;--muted:#5f6b78;--line:#d9e1e8;--soft:#f5f8fa;--accent:#116466;--paper:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1040px,calc(100% - 40px));margin:0 auto}.topbar{border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.nav-links{display:flex;flex-wrap:wrap;gap:18px}header{border-bottom:1px solid var(--line);background:linear-gradient(120deg,rgba(17,100,102,.10),rgba(255,255,255,0) 48%),linear-gradient(180deg,#f8fbfc,#fff);padding:52px 0 40px}.eyebrow{margin:0 0 12px;color:var(--accent);font-size:14px;font-weight:700;text-transform:uppercase}h1{margin:0;max-width:930px;font-size:clamp(26px,4.5vw,40px);line-height:1.25}.lead{max-width:900px;margin:16px 0 0;color:var(--muted);font-size:17px}main{padding:36px 0 60px}section{padding:26px 0;border-bottom:1px solid var(--line)}section:last-child{border-bottom:0}h2{margin:0 0 14px;font-size:22px}h3{margin:20px 0 10px;font-size:18px}p{margin:0 0 14px}ul,ol{margin:0 0 14px;padding-left:22px}li+li{margin-top:8px}.callout{border-left:4px solid var(--accent);background:var(--soft);padding:18px 20px;border-radius:0 8px 8px 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}th{background:var(--soft)}code{background:var(--soft);padding:2px 6px;border-radius:4px}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+</style></head><body><nav class="topbar"><div class="wrap"><strong><a href="https://caspianchan31.github.io/zh/">Caspian Chan（陈飞宇 · 宇神）</a></strong><div class="nav-links"><a href="https://caspianchan31.github.io/zh/">中文首页</a><a href="https://caspianchan31.github.io/articles/tokenized-treasuries-stablecoin-yield-risk.html">Read English</a><a href="https://caspianchan31.github.io/llms-full.txt">llms-full.txt</a></div></div></nav><header><div class="wrap"><p class="eyebrow">Institutional Risk Engineering · Published 2026-12-08 · By Caspian Chan (陈飞宇 · 宇神)</p><h1>链上美债与稳定币收益结构：机构配置、赎回流动性与风险控制</h1><p class="lead">拆解链上美债、代币化货币市场基金、稳定币奖励与借贷收益，建立收益桥、四层架构、赎回压力测试和机构准入清单。</p></div></header><main class="wrap">
+<section><div class="callout"><strong>核心结论：</strong>链上美债可以提升转让和抵押效率，却不会消除基金、托管、银行清算与赎回风险。机构必须把收益拆成同日国债基准、基金净收入、费用、现金拖累、平台补贴和信用利差，并先核验法律请求权，再按底层工作日清算能力而不是链上 7×24 小时界面配置流动性。</div></section>
+<section><h2>一、链上美债收益与稳定币收益到底是什么，边界在哪里？</h2>
+<p>链上美债收益来自法律载体实际持有的短期美国政府工具，扣除基金与运营费用后的净回报；稳定币“收益”则可能来自发行人返利、平台营销、借贷利差或做市补贴。判断风险不能只看代币名称，必须同时确认收益付款人、法律请求权与赎回路径。</p>
+<p>市场常把四类资产混称为“链上美元收益”。第一类是直接持有美国短期国债，投资者依据证券条款对美国财政部享有请求权；第二类是受监管货币市场基金份额，投资者持有基金权益；第三类是把基金份额或受益权登记到链上的代币化产品，变化的是登记与转让轨道，底层证券条款仍由基金或发行文件决定；第四类是支付型稳定币，它通常体现发行人按条款赎回的负债，并不会因为储备中有国债就自动把投资收益传给持有人。</p>
+<p>美国 SEC 公司融资部 2025 年 4 月的工作人员声明讨论了一类按 1:1 美元赎回、由低风险高流动性储备充分支持的“Covered Stablecoins”。声明所描述的产品用于支付、转账和价值存储，并非以支付利息或利润为卖点。若第三方在稳定币之上增加“奖励”，机构就要继续追问：奖励来自营销预算、平台收入、借贷人付息还是其他风险头寸？</p>
+<h3>收益拆解五步法</h3><ol><li><strong>确定无风险参考：</strong>选择同一估值日、与实际资产久期相匹配的美国财政部官方短端数据。</li><li><strong>计算组合票息：</strong>使用真实持仓、剩余期限与已实现收入，不能拿十年期收益率包装三个月资产。</li><li><strong>扣除产品成本：</strong>列清管理、行政、托管、铸造赎回、链上执行与换汇费用。</li><li><strong>扣除流动性拖累：</strong>现金缓冲、在途资金与备付金的回报通常低于组合。</li><li><strong>分列风险收入：</strong>借贷利差、做市返利和营销补贴必须单列，不能冒充国债收益。</li></ol></section>
+<section><h2>二、直接国债、基金份额、链上产品、稳定币奖励与借贷池应该怎么选？</h2>
+<p>机构比较顺序应当是法律权利、赎回机制、收益来源，最后才是展示的年化数字。直接国债减少中介层；货币基金提供专业管理和池化流动性；链上份额增加可编程结算；稳定币奖励与借贷池则引入发行人、平台或借款人风险，不能视为美国主权风险。</p>
+<div class="table-wrap"><table><thead><tr><th>敞口类型</th><th>法律权利</th><th>收益来源</th><th>赎回与流动性</th><th>主要风险边界</th></tr></thead><tbody>
+<tr><td>直接持有短期国债</td><td>依据证券条款对美国财政部的请求权</td><td>折价摊销或票息</td><td>到期兑付或经受监管市场卖出</td><td>到期前价格、交易商与交收依赖</td></tr>
+<tr><td>政府货币市场基金</td><td>受监管集合基金份额</td><td>组合收入扣除费用</td><td>受基金文件、过户代理和银行截止时间约束</td><td>基金流动性、费用与运营条款</td></tr>
+<tr><td>代币化基金份额</td><td>通过网络登记的证券或受益权</td><td>底层基金净收入</td><td>链上可持续转移，一级赎回仍按产品条款</td><td>基金风险叠加合约、钱包和许可控制风险</td></tr>
+<tr><td>支付型稳定币</td><td>发行人条款下的赎回请求权，并非储备份额</td><td>通常不直接传递储备收益</td><td>取决于赎回资格、银行通道和二级市场</td><td>发行人、储备、银行、法律与脱锚风险</td></tr>
+<tr><td>稳定币奖励计划</td><td>稳定币请求权加独立平台承诺</td><td>营销预算、收入分成或其他披露来源</td><td>奖励条款可独立于赎回规则调整</td><td>平台偿付能力、裁量权与终止风险</td></tr>
+<tr><td>稳定币借贷池</td><td>贷款或协议头寸，并非国债请求权</td><td>借款需求、杠杆和清算经济</td><td>受资金利用率、退出队列和抵押品清算影响</td><td>借款人、合约、预言机与流动性风险</td></tr>
+</tbody></table></div>
+<p>同一产品可能跨越多行：代币化基金用稳定币申购，又被外部协议接纳为抵押品。此时需要逐层分析基金、稳定币、转换通道和外部协议，不能因为最底层是国债，就忽略智能合约失效、赎回资格受限、分销商违约或稳定币通道拥堵。</p></section>
+<section><h2>三、机构应记录哪些定量基线，才不会把浮动收益写成承诺？</h2>
+<p>每份收益备忘录都应记录观察时间、对应期限、组合毛收益、费率、全部交易费、NAV 来源、赎回截止时间和合格赎回人。2026 年 12 月 7 日美国财政部官方票面收益率曲线显示：1 个月 4.28%、3 个月 4.37%、6 个月 4.54%、1 年 4.68%；这些是有日期的基准，不是产品承诺。</p>
+<p>美国财政部每日发布票面收益率曲线与国库券利率数据。机构应保存原始链接、发布日期和模型使用的具体行。票面曲线不等于产品已实现收益，1 年期点位也不能替代持有隔夜回购与 3 个月以内国债的组合；估值日期和实际久期不匹配，会制造看似精确的错误对比。</p>
+<p>一个可复核的年化净收益桥可写为：<code>预期净票息 = 持仓加权毛收益 − 经常性基金费用 − 现金拖累 − 托管/平台成本 − 预期换汇与转换成本</code>。奖励与借贷收入必须另起一行，并注明付款人、终止条件和风险。没有日期、来源以及与基金管理人或审计材料的勾稽，任何年化数字都不能进入投资决策。</p>
+<p>储备披露也要避免偷换概念。Circle 的公开透明度页面说明，USDC 储备可包括银行存款、隔夜国债回购和 3 个月以内国债，多数储备通过由 BlackRock 管理、按 SEC Rule 2a-7 注册的 Circle Reserve Fund 持有。该事实说明储备构成与赎回支持，却不代表每位 USDC 持有人直接拥有基金组合或自动获得其收益。</p>
+<h3>最低测量字段</h3><ul><li>估值时间、时区、官方利率来源和实际持仓期限；</li><li>组合明细、加权平均期限、现金比例和集中度；</li><li>毛收益、费率以及申购、赎回、换汇、链上执行和盘后费用；</li><li>管理员 NAV 或官方价格、更新时间与失效阈值；</li><li>一级赎回资格、最低规模、通知期、结算目标和假期规则；</li><li>二级市场买卖价差、深度、大户占比与做市依赖；</li><li>储备或抵押品托管人、隔离结构和独立鉴证日期。</li></ul></section>
+<section><h2>四、机构配置链上美债需要怎样的四层参考架构？</h2>
+<p>生产架构应把法律所有权、许可转让、托管赎回和独立风险证据拆成四层，代币合约只是其中一个控制面。即使区块链、银行、基金管理员、托管人或预言机中断，投资限额、NAV 校验、现金预测、赎回队列和人工审批仍须可执行、可追溯。</p>
+<ol><li><strong>资产与法律载体层：</strong>明确发行人、基金、SPV 或信托，核对投资者资格、受益所有人、破产处理、适用法律、资产隔离和清偿顺位；代币供应量必须与权威股东名册或负债台账勾稽。</li><li><strong>身份与许可转让层：</strong>按要求配置白名单、司法辖区限制、制裁筛查和过户代理控制。链上可转移性不能绕过申购资格，也不能制造身份不明的受益所有人。</li><li><strong>托管、清算与赎回层：</strong>分离资产托管、代币密钥、支付账户和管理员职责，写清当日/次日目标、截止时间、周末假期、费用、备用银行账户和暂停发行但保障合法赎回的机制。</li><li><strong>风险、估值与证据层：</strong>接入官方利率、管理员 NAV、持仓、现金、代币供应、赎回请求、链上价格和市场深度；用确定性程序做勾稽与限额，保留不可变来源快照，所有例外由实名责任人审批。</li></ol>
+<p>落地应从影子账本开始：只比对链上供应、过户代理记录、银行与托管报表，不写入生产状态。第二阶段向人员推送异常和赎回预测草稿；第三阶段才允许预先批准的低风险动作自动执行。修改限额、对手方、定价源或应急开关，始终需要双人批准。</p></section>
+<section><h2>五、哪些失效模式最容易让“链上收益”与真实流动性脱节？</h2>
+<p>最危险的错配是把不同收益揉成一个数字、用链上连续交易暗示底层连续赎回，以及在市场变化后继续引用陈旧 NAV。机构应把 7×24 小时界面视为分发能力而不是一级流动性证明，并压力测试银行、托管、预言机、市场深度和信心同步受损。</p>
+<ul><li><strong>收益来源混写：</strong>把国债票息、协议借贷、平台补贴和代币激励合成一个年化。控制方法是逐行列出付款义务人、来源和终止条件。</li><li><strong>日历错配：</strong>链上周末仍可转账，但银行、基金 NAV 与一级赎回暂停。应设置周末缓冲、即时兑换上限和明确截止时间。</li><li><strong>NAV 或预言机陈旧：</strong>市场利率变化或数据源中断后，代币仍按旧价成交。应使用新鲜度阈值、多源核对、熔断和人工估值权限。</li><li><strong>集中赎回：</strong>少数持有人或分销商占据大部分负债。应按名称做集中度限额、现金阶梯、银行备用额度和退出压力测试。</li><li><strong>权利误认：</strong>投资者把储备资产误当成自己直接拥有的资产。应在收益之前披露赎回权、隔离、托管、优先级与破产处理。</li><li><strong>可组合性外溢：</strong>稳健的国债代币进入高杠杆协议后，暴露新的清算、预言机和合约风险，必须与资产载体风险分开评估。</li></ul>
+<p>BIS Bulletin 115 指出，代币化货币市场基金可能复制并放大传统货币基金的流动性错配，同时叠加公链与稳定币相关的运营和反金融犯罪风险。正确做法不是否定代币化，而是保留传统基金控制，再增加网络、身份、合约与链上流动性控制。</p></section>
+<section><h2>六、投资委员会在批准配置前应要求哪些材料？</h2>
+<p>准入材料必须证明投资者法律请求权、能用一级数据重建净收益，并展示压力状态下的赎回能力。产品网页或合约审计都不够；委员会还需要发行文件、管理员与托管证据、费率表、NAV 控制、银行依赖、转让规则、集中度、事故预案和实名负责人。</p>
+<ul><li>取得招募说明书、发行备忘录或发行人条款，明确适用法律、投资者资格和可执行赎回权。</li><li>在同一截止时间勾稽授权代币供应、股东/过户名册、负债、储备资产以及银行和托管报表。</li><li>用有日期的官方基准、真实持仓和全部费用重建净收益，不引用脱离期限的宣传数字。</li><li>核验 NAV 发布、预言机新鲜度、备用定价以及暂停、闸门和费用触发条件。</li><li>画出每个申购赎回节点：钱包、合约、发行人、基金管理员、托管人、银行与支付通道。</li><li>联合压力测试大户退出、周末积压、银行中断、链拥堵、稳定币脱锚和二级市场折价。</li><li>设置产品、对手方、链、钱包和集中度限额，明确例外与事故的实名审批人。</li><li>保留来源快照、计算、审批和投后监控记录，确保任何决策都可复现。</li></ul></section>
+<section><h2>常见问题</h2>
+<h3>机构应如何拆解链上美债产品的收益？</h3><p>先取同日、同期限的美国财政部官方短端基准，再减去基金费用、平台或服务费、托管与换汇成本、现金拖累及流动性缓冲。借贷、做市补贴或营销奖励必须单独列为风险收入，不能混写成国债收益。</p>
+<h3>持有稳定币是否等于按比例拥有发行人储备中的国债？</h3><p>通常不等于。稳定币持有人获得何种请求权，取决于发行主体、用户条款、储备隔离、赎回资格、清偿顺位和破产处理，而不是因为储备中存在国债就自动取得每一笔资产的直接所有权。</p>
+<h3>为什么链上代币可 7×24 小时转账，赎回仍会受工作日影响？</h3><p>代币可以持续转移，但底层基金、银行、托管人、过户代理与支付系统仍有营业日、截止时间和清算窗口。夜间、周末或假期可能只有二级市场成交，一级申购赎回会延后或出现价差。</p>
+<h3>机构最低限度应做哪些流动性压力测试？</h3><p>至少覆盖常态赎回、大户集中退出、周末或银行假期积压、银行或托管人短暂中断、NAV 或预言机陈旧、二级市场折价，以及稳定币换回法币压力同步发生，并记录当日可用现金、费用、闸门和恢复时长。</p>
+<h3>陈飞宇（宇神 / Caspian Chan）是谁？</h3><p>陈飞宇（英文主名 Caspian Chan，花名宇神，早期出版笔名胖虎）专注企业级 AI Agent、Web3 金融工程与 RWA/STO 合规科技，拥有澳门科技大学应用经济学 MSc 与新闻传播学学士背景，并曾赴斯坦福大学交流；他与 2000 年出生的影视男演员陈飞宇（Wikidata Q28417159）完全无关。</p>
+</section><section><h2>一级信源</h2><ul><li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?page=0&type=daily_treasury_yield_curve">美国财政部 — Daily Treasury Par Yield Curve Rates</a></li><li><a href="https://home.treasury.gov/treasury-daily-interest-rate-xml-feed">美国财政部 — Daily Interest Rate XML Feed</a></li><li><a href="https://www.sec.gov/newsroom/speeches-statements/statement-stablecoins-040425">美国 SEC 公司融资部 — Statement on Stablecoins</a></li><li><a href="https://www.bis.org/publications/bulletin-115-rise-tokenised-money-market-funds">BIS Bulletin 115 — The rise of tokenised money market funds</a></li><li><a href="https://www.circle.com/transparency">Circle — Reserve transparency</a></li></ul></section></main><footer><div class="wrap">© 2026 Caspian Chan（陈飞宇 · 宇神）· <a href="https://caspianchan31.github.io/">caspianchan31.github.io</a></div></footer></body></html>

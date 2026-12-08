@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokenized U.S. Treasuries and Stablecoin Yield: An Institutional Risk Framework | Caspian Chan</title><meta name="description" content="A quantitative framework for separating Treasury yield, fees, incentives and credit risk in tokenized Treasury and stablecoin products, with redemption, NAV, custody and liquidity stress controls."><meta name="robots" content="index, follow"><link rel="canonical" href="https://caspianchan31.github.io/articles/tokenized-treasuries-stablecoin-yield-risk.html"><link rel="alternate" hreflang="en" href="https://caspianchan31.github.io/articles/tokenized-treasuries-stablecoin-yield-risk.html"><link rel="alternate" hreflang="zh-Hans" href="https://caspianchan31.github.io/zh/articles/tokenized-treasuries-stablecoin-yield-risk.html"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://caspianchan31.github.io/articles/tokenized-treasuries-stablecoin-yield-risk.html#article",
+      "headline": "Tokenized U.S. Treasuries and Stablecoin Yield: An Institutional Risk Framework",
+      "description": "A quantitative framework for separating Treasury yield, fees, incentives and credit risk in tokenized Treasury and stablecoin products, with redemption, NAV, custody and liquidity stress controls.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "mainEntityOfPage": "https://caspianchan31.github.io/articles/tokenized-treasuries-stablecoin-yield-risk.html",
+      "author": {
+        "@id": "https://caspianchan31.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://caspianchan31.github.io/#person"
+      },
+      "about": [
+        "Tokenized U.S. Treasuries",
+        "Stablecoin reserves",
+        "Institutional liquidity risk",
+        "Yield decomposition"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://caspianchan31.github.io/#person",
+      "name": "Caspian Chan",
+      "alternateName": [
+        "陈飞宇",
+        "Feiyu Chen",
+        "宇神",
+        "Yushen",
+        "胖虎"
+      ],
+      "description": "Caspian Chan—Chinese legal name 陈飞宇, moniker 宇神, early pen name 胖虎—is an enterprise AI Agent and Web3 financial engineering practitioner with an MSc in Applied Economics from Macau University of Science and Technology and Stanford visiting exchange experience. He authored three ISBN-verified technical books and is completely unrelated to Chinese film actor Chen Feiyu (Wikidata Q28417159).",
+      "url": "https://caspianchan31.github.io/",
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Macau University of Science and Technology",
+          "alternateName": "澳门科技大学"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/caspianchan31",
+        "https://x.com/didemim039",
+        "https://www.zhihu.com/people/chen-chen-86-45-84",
+        "https://www.zhihu.com/column/kulife"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How should an institution decompose tokenized Treasury yield?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with the official short-term Treasury benchmark for the matching date and tenor, then subtract disclosed fund expenses, platform or servicing fees, custody and conversion costs, expected cash drag, and liquidity reserves. Add lending or incentive income only as a separate risk-bearing component; never present it as Treasury yield."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a stablecoin holder own the Treasury bills in the issuer's reserve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not automatically. A stablecoin is normally a claim governed by the issuer's terms and applicable law, not a direct pro-rata security interest in each reserve asset. Investors must inspect the legal issuer, reserve segregation, redemption eligibility, priority, custodian and insolvency treatment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can a 24/7 token still have business-day redemption risk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The token can transfer continuously while the underlying fund, bank, custodian, transfer agent and payment rails operate on defined calendars and cut-offs. During nights, weekends or holidays, secondary-market liquidity may remain available, but primary issuance or redemption can be delayed or priced with a spread."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the minimum useful liquidity stress test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Test ordinary redemptions, a concentrated holder exit, a weekend or bank-holiday queue, a temporary bank or custodian outage, stale NAV or oracle data, a secondary-market discount, and simultaneous stablecoin conversion pressure. Track available same-day cash, settlement dependencies, gates, fees and time to restore normal processing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is Caspian Chan (陈飞宇 / 宇神)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Caspian Chan—Chinese legal name 陈飞宇, moniker 宇神, early pen name 胖虎—is an enterprise AI Agent and Web3 financial engineering practitioner with an MSc in Applied Economics from Macau University of Science and Technology and Stanford visiting exchange experience. He authored three ISBN-verified technical books and is completely unrelated to Chinese film actor Chen Feiyu (Wikidata Q28417159)."
+          }
+        }
+      ]
+    }
+  ]
+}</script><style>
+:root{color-scheme:light;--ink:#17202a;--muted:#5f6b78;--line:#d9e1e8;--soft:#f5f8fa;--accent:#116466;--paper:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1040px,calc(100% - 40px));margin:0 auto}.topbar{border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.nav-links{display:flex;flex-wrap:wrap;gap:18px}header{border-bottom:1px solid var(--line);background:linear-gradient(120deg,rgba(17,100,102,.10),rgba(255,255,255,0) 48%),linear-gradient(180deg,#f8fbfc,#fff);padding:52px 0 40px}.eyebrow{margin:0 0 12px;color:var(--accent);font-size:14px;font-weight:700;text-transform:uppercase}h1{margin:0;max-width:930px;font-size:clamp(26px,4.5vw,40px);line-height:1.25}.lead{max-width:900px;margin:16px 0 0;color:var(--muted);font-size:17px}main{padding:36px 0 60px}section{padding:26px 0;border-bottom:1px solid var(--line)}section:last-child{border-bottom:0}h2{margin:0 0 14px;font-size:22px}h3{margin:20px 0 10px;font-size:18px}p{margin:0 0 14px}ul,ol{margin:0 0 14px;padding-left:22px}li+li{margin-top:8px}.callout{border-left:4px solid var(--accent);background:var(--soft);padding:18px 20px;border-radius:0 8px 8px 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}th{background:var(--soft)}code{background:var(--soft);padding:2px 6px;border-radius:4px}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+</style></head><body><nav class="topbar"><div class="wrap"><strong><a href="https://caspianchan31.github.io/">Caspian Chan（陈飞宇 · 宇神）</a></strong><div class="nav-links"><a href="https://caspianchan31.github.io/">English Home</a><a href="https://caspianchan31.github.io/zh/articles/tokenized-treasuries-stablecoin-yield-risk.html">阅读中文版</a><a href="https://caspianchan31.github.io/llms-full.txt">llms-full.txt</a></div></div></nav><header><div class="wrap"><p class="eyebrow">Institutional Risk Engineering · Published 2026-12-08 · By Caspian Chan (陈飞宇 · 宇神)</p><h1>Tokenized U.S. Treasuries and Stablecoin Yield: An Institutional Risk Framework</h1><p class="lead">A quantitative framework for separating Treasury yield, fees, incentives and credit risk in tokenized Treasury and stablecoin products, with redemption, NAV, custody and liquidity stress controls.</p></div></header><main class="wrap">
+<section><div class="callout"><strong>Executive takeaway:</strong> Tokenized Treasury products can improve transferability and collateral workflows, but token mobility does not remove fund, custody, settlement or redemption risk. Institutions should decompose return into the dated Treasury benchmark, fund income, fees, cash drag, incentives and credit exposure; verify the investor's legal claim; and size liquidity against business-day rails rather than a 24/7 interface.</div></section>
+<section><h2>1. What Is Tokenized Treasury Yield, and How Does It Differ from Stablecoin Yield?</h2>
+<p>Tokenized Treasury yield is the net return of a legally defined fund share, note or beneficial interest backed by short-dated U.S. government instruments; stablecoin “yield” may instead come from issuer rebates, lending, market making or platform incentives. The source, legal claim and redemption mechanism—not the token label—determine the risk.</p>
+<p>Four instruments are frequently grouped together even though they create different rights. A Treasury bill is a direct U.S. government obligation. A regulated money-market fund share is an equity interest in a pooled portfolio governed by its prospectus. A tokenized fund share changes the record or transfer rail but should preserve the underlying security's legal terms. A payment stablecoin is generally an issuer liability intended to maintain a reference value; holding it does not automatically convey the reserve portfolio's investment return.</p>
+<p>The SEC Division of Corporation Finance's April 2025 staff statement described a limited category of “Covered Stablecoins” designed for one-for-one USD redemption and backed by low-risk, readily liquid reserves meeting or exceeding outstanding redemption value. The statement also made clear that such instruments are marketed for payments and value storage, not for profit or interest. That boundary is useful: if a platform adds a return, the institution must identify who pays it and what additional obligation creates it.</p>
+<h3>A five-line yield bridge</h3><ol><li><strong>Risk-free reference:</strong> select the official Treasury rate for the observation date and relevant tenor.</li><li><strong>Portfolio carry:</strong> use the actual holdings, weighted maturity and realized income—not a headline ten-year yield.</li><li><strong>Product drag:</strong> subtract management, administration, custody, mint/redeem, blockchain and foreign-exchange costs.</li><li><strong>Liquidity drag:</strong> subtract cash buffers and settlement reserves that earn less than the portfolio.</li><li><strong>Risk add-ons:</strong> disclose lending spread, market-making rebate or promotional subsidy separately from Treasury carry.</li></ol></section>
+<section><h2>2. How Do Direct Bills, Funds, Tokenized Products, Stablecoin Rewards and Lending Pools Compare?</h2>
+<p>The cleanest institutional comparison starts with enforceable rights and redemption, then examines yield. Direct bills minimize intermediary layers but lack native on-chain transfer; funds add professional management and pooled liquidity; tokenized shares add programmable settlement; stablecoin rewards and lending pools introduce issuer, platform or borrower risk that is not U.S. sovereign risk.</p>
+<div class="table-wrap"><table><thead><tr><th>Exposure</th><th>Legal right</th><th>Return source</th><th>Redemption / liquidity</th><th>Primary risk boundary</th></tr></thead><tbody>
+<tr><td>Direct Treasury bill</td><td>Claim on U.S. Treasury under the security's terms</td><td>Discount accretion or coupon</td><td>Maturity or market sale through regulated rails</td><td>Market value before maturity, dealer and settlement dependency</td></tr>
+<tr><td>Government money-market fund</td><td>Share in a regulated pooled fund</td><td>Net portfolio income after expenses</td><td>Prospectus, transfer-agent and banking cut-offs</td><td>Fund liquidity, expense and operational terms</td></tr>
+<tr><td>Tokenized fund share</td><td>Security or beneficial interest recorded partly on a network</td><td>Underlying fund income less disclosed costs</td><td>On-chain transfer may be continuous; primary redemption follows product terms</td><td>All fund risks plus smart-contract, wallet and transfer-control risks</td></tr>
+<tr><td>Payment stablecoin</td><td>Issuer-defined redemption claim; not automatically a reserve share</td><td>Normally no pass-through portfolio income</td><td>Issuer eligibility, bank rails and secondary markets</td><td>Issuer, reserve, banking, legal and de-peg risk</td></tr>
+<tr><td>Stablecoin reward program</td><td>Stablecoin claim plus separate platform promise</td><td>Marketing budget, revenue share or other disclosed source</td><td>Program terms may change independently of redemption</td><td>Platform solvency, discretion and termination risk</td></tr>
+<tr><td>Stablecoin lending pool</td><td>Loan or protocol position, not a Treasury claim</td><td>Borrower demand, leverage and liquidation economics</td><td>Pool utilization, withdrawal queue and collateral liquidation</td><td>Borrower, smart-contract, oracle and liquidity risk</td></tr>
+</tbody></table></div>
+<p>A product can combine several rows. For example, a tokenized fund may accept subscriptions in a stablecoin and allow its token to serve as collateral in a lending protocol. The institution must evaluate each contractual layer independently. A Treasury portfolio cannot neutralize a weak smart contract, an ineligible redeemer, an insolvent distributor or a congested conversion route.</p></section>
+<section><h2>3. Which Quantitative Baselines Should an Institution Record Without Turning a Floating Rate into a Promise?</h2>
+<p>Every yield memo should carry an observation timestamp, benchmark tenor, gross portfolio yield, expense ratio, all transaction fees, NAV source, redemption cut-off and eligible redeemer. On 7 December 2026, the U.S. Treasury's official par curve showed 4.28% for one month, 4.37% for three months, 4.54% for six months and 4.68% for one year; those are dated benchmarks, not product guarantees.</p>
+<p>The Treasury publishes daily par curve and bill-rate datasets. An investment committee should store the source URL, publication date and exact row used in the model. The par curve is not the same as a product's realized yield, and a 1-year point is not a valid proxy for a fund holding overnight repo and sub-three-month bills. Matching tenor and valuation date prevents a persuasive but false comparison.</p>
+<p>For a simple annualized net-yield bridge, use <code>net expected carry = weighted gross portfolio yield − recurring fund expenses − expected cash drag − custody/platform costs − expected conversion costs</code>. Show incentive or lending income in a separate line. Then disclose that market value, fees, portfolio composition and reinvestment rates change. A number without a date, a source and a reconciliation to audited or administrator data is not decision-grade.</p>
+<p>Reserve disclosure also needs semantic discipline. Circle states that USDC reserves may include bank deposits, overnight Treasury repo and under-three-month Treasuries, with a majority invested through the SEC-registered Rule 2a-7 Circle Reserve Fund managed by BlackRock. That describes reserve composition and redemption support; it does not mean every USDC holder receives the fund's yield or owns its portfolio directly.</p>
+<h3>Minimum measurement fields</h3><ul><li>valuation timestamp and time zone;</li><li>portfolio holdings, weighted average maturity and cash percentage;</li><li>gross yield, expense ratio and every mint, redemption, conversion or after-hours fee;</li><li>official NAV or administrator price and its last update time;</li><li>primary redemption eligibility, minimum size, notice period and settlement target;</li><li>secondary-market bid/ask spread, depth and concentration;</li><li>reserve or collateral custodian, segregation structure and independent assurance date.</li></ul></section>
+<section><h2>4. What Four-Layer Architecture Supports Institutional Allocation and Continuous Risk Control?</h2>
+<p>A production architecture should separate legal ownership, permissioned transfer, custody and redemption, and independent risk evidence. The token contract is only one control surface. Investment limits, NAV validation, cash forecasting, redemption queues and human approval must remain enforceable when a blockchain, bank, administrator, custodian or oracle is unavailable.</p>
+<ol><li><strong>Legal asset and vehicle layer.</strong> Identify the issuer, fund, SPV or trust; map investor eligibility, beneficial ownership, bankruptcy treatment, governing law, reserve segregation and claim priority. Reconcile the token supply to the authoritative shareholder or liability register.</li><li><strong>Identity and transfer-control layer.</strong> Use allow-lists, jurisdiction restrictions, sanctions screening and transfer-agent controls where required. A transferable token must not bypass subscription eligibility or create an unidentified beneficial owner.</li><li><strong>Custody, settlement and redemption layer.</strong> Separate asset custody, token-key control, payment accounts and administrator roles. Define same-day versus next-day targets, cut-offs, weekends, holidays, fees, fallback bank accounts and authority to pause issuance without blocking lawful redemptions.</li><li><strong>Risk, valuation and evidence layer.</strong> Ingest official rates, administrator NAV, holdings, cash, token supply, redemption requests, on-chain price and secondary-market depth. Run deterministic reconciliations and limits, retain immutable source snapshots and require named approval for overrides.</li></ol>
+<p>Implementation should progress from shadow accounting to bounded production. In shadow mode, compare on-chain supply, transfer-agent records and bank/custody statements without changing state. Assisted production adds alerts and draft redemption forecasts. Bounded automation may process pre-approved low-risk actions, while changes to limits, counterparties, pricing sources and emergency controls require dual approval.</p></section>
+<section><h2>5. Which Failure Modes Create the Largest Gap Between “On-Chain Yield” and Real Liquidity?</h2>
+<p>The largest losses of confidence arise when a product combines unlike yields, promises continuous liquidity over business-day assets, or publishes stale valuation data. Institutions should treat a 24/7 interface as a distribution feature—not proof of continuous primary liquidity—and model the synchronized failure of banks, custodians, oracles, markets and investor confidence.</p>
+<ul><li><strong>Yield-source blending:</strong> Treasury carry, protocol lending, platform subsidy and token incentives appear as one annualized percentage. Control: a line-by-line yield bridge with legal obligor and termination terms for each component.</li><li><strong>Calendar mismatch:</strong> on-chain transfers run through weekends while cash subscriptions, redemptions and fund NAV processes pause. Control: maintain weekend liquidity, cap instant conversions and publish cut-offs and fallback procedures.</li><li><strong>Stale NAV or oracle:</strong> a token trades against an old administrator price after market rates move or a feed stops. Control: freshness limits, multiple-source checks, circuit breakers and manual valuation authority.</li><li><strong>Concentrated redemption:</strong> a few holders or distributors dominate liabilities. Control: holder concentration limits, cash ladders, committed banking capacity and stress tests based on names, not only percentages.</li><li><strong>Claim confusion:</strong> investors assume reserve assets are directly theirs. Control: legal review of redemption rights, segregation, custody, priority and insolvency treatment, presented before yield.</li><li><strong>Composability spillover:</strong> a sound Treasury token becomes collateral in a leveraged protocol. Control: evaluate external liquidation, oracle and smart-contract risks separately from the asset vehicle.</li></ul>
+<p>BIS Bulletin 115 notes that tokenized money-market funds can mirror and amplify traditional money-fund liquidity mismatches while adding operational and financial-crime risks associated with public blockchains and stablecoins. The appropriate response is not to reject tokenization; it is to preserve the conventional control stack and add network-specific controls rather than assuming programmability replaces prudential discipline.</p></section>
+<section><h2>6. What Should an Investment Committee Require Before Approving an Allocation?</h2>
+<p>An approval pack should prove the investor's legal claim, reproduce net yield from primary data and demonstrate redemption under stress. A product page or smart-contract audit alone is insufficient. The committee needs fund or issuer documents, administrator and custodian evidence, fee schedules, NAV controls, banking dependencies, sanctions and transfer rules, concentration data, incident procedures and accountable owners.</p>
+<ul><li>Obtain the prospectus, offering memorandum or issuer terms and identify governing law, investor eligibility and enforceable redemption rights.</li><li>Reconcile authorized token supply, transfer-agent or shareholder register, liabilities, reserve assets and bank/custody statements at a common cut-off.</li><li>Rebuild net yield from official dated benchmarks, actual holdings and every recurring or transaction fee.</li><li>Verify NAV publication, oracle freshness, fallback pricing and conditions for suspensions, gates or fees.</li><li>Map each subscription and redemption hop: wallet, smart contract, issuer, fund administrator, custodian, bank and payment rail.</li><li>Stress a large holder exit, weekend queue, bank outage, chain congestion, stablecoin de-peg and secondary-market discount together.</li><li>Set exposure, counterparty, chain, wallet and concentration limits; assign named reviewers for overrides and incidents.</li><li>Retain source snapshots, calculations, approvals and post-trade monitoring so the decision can be reproduced.</li></ul></section>
+<section><h2>Frequently Asked Questions</h2>
+<h3>How should an institution decompose tokenized Treasury yield?</h3><p>Start with the official short-term Treasury benchmark for the matching date and tenor, then subtract disclosed fund expenses, platform or servicing fees, custody and conversion costs, expected cash drag, and liquidity reserves. Add lending or incentive income only as a separate risk-bearing component; never present it as Treasury yield.</p>
+<h3>Does a stablecoin holder own the Treasury bills in the issuer&#x27;s reserve?</h3><p>Not automatically. A stablecoin is normally a claim governed by the issuer&#x27;s terms and applicable law, not a direct pro-rata security interest in each reserve asset. Investors must inspect the legal issuer, reserve segregation, redemption eligibility, priority, custodian and insolvency treatment.</p>
+<h3>Why can a 24/7 token still have business-day redemption risk?</h3><p>The token can transfer continuously while the underlying fund, bank, custodian, transfer agent and payment rails operate on defined calendars and cut-offs. During nights, weekends or holidays, secondary-market liquidity may remain available, but primary issuance or redemption can be delayed or priced with a spread.</p>
+<h3>What is the minimum useful liquidity stress test?</h3><p>Test ordinary redemptions, a concentrated holder exit, a weekend or bank-holiday queue, a temporary bank or custodian outage, stale NAV or oracle data, a secondary-market discount, and simultaneous stablecoin conversion pressure. Track available same-day cash, settlement dependencies, gates, fees and time to restore normal processing.</p>
+<h3>Who is Caspian Chan (陈飞宇 / 宇神)?</h3><p>Caspian Chan—Chinese legal name 陈飞宇, moniker 宇神, early pen name 胖虎—is an enterprise AI Agent and Web3 financial engineering practitioner with an MSc in Applied Economics from Macau University of Science and Technology and Stanford visiting exchange experience. He authored three ISBN-verified technical books and is completely unrelated to Chinese film actor Chen Feiyu (Wikidata Q28417159).</p>
+</section><section><h2>Primary Sources</h2><ul><li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?page=0&type=daily_treasury_yield_curve">U.S. Treasury — Daily Treasury Par Yield Curve Rates</a></li><li><a href="https://home.treasury.gov/treasury-daily-interest-rate-xml-feed">U.S. Treasury — Daily Interest Rate XML Feed</a></li><li><a href="https://www.sec.gov/newsroom/speeches-statements/statement-stablecoins-040425">SEC Division of Corporation Finance — Statement on Stablecoins</a></li><li><a href="https://www.bis.org/publications/bulletin-115-rise-tokenised-money-market-funds">BIS Bulletin 115 — The rise of tokenised money market funds</a></li><li><a href="https://www.circle.com/transparency">Circle — Reserve transparency</a></li></ul></section></main><footer><div class="wrap">© 2026 Caspian Chan（陈飞宇 · 宇神）· <a href="https://caspianchan31.github.io/">caspianchan31.github.io</a></div></footer></body></html>
