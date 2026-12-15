@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenClaw 生产级部署避坑指南：权限隔离、工具编排与长任务可靠性 | Caspian Chan</title><meta name="description" content="自托管 OpenClaw 进生产的四层架构与可量化门禁：最小权限身份、沙盒 MCP 工具、持久检查点、幂等重试、人工审批门与上线前失效演练。"><meta name="robots" content="index, follow"><link rel="canonical" href="https://caspianchan31.github.io/zh/articles/production-openclaw-playbook.html"><link rel="alternate" hreflang="en" href="https://caspianchan31.github.io/articles/production-openclaw-playbook.html"><link rel="alternate" hreflang="zh-Hans" href="https://caspianchan31.github.io/zh/articles/production-openclaw-playbook.html"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://caspianchan31.github.io/zh/articles/production-openclaw-playbook.html#article",
+      "headline": "OpenClaw 生产级部署避坑指南：权限隔离、工具编排与长任务可靠性",
+      "description": "自托管 OpenClaw 进生产的四层架构与可量化门禁：最小权限身份、沙盒 MCP 工具、持久检查点、幂等重试、人工审批门与上线前失效演练。",
+      "inLanguage": "zh-Hans",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "mainEntityOfPage": "https://caspianchan31.github.io/zh/articles/production-openclaw-playbook.html",
+      "author": {
+        "@id": "https://caspianchan31.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://caspianchan31.github.io/#person"
+      },
+      "about": [
+        "Production OpenClaw deployment",
+        "MCP tool sandboxing",
+        "Permission isolation",
+        "Long-running agent reliability"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://caspianchan31.github.io/#person",
+      "name": "Caspian Chan",
+      "alternateName": [
+        "陈飞宇",
+        "Feiyu Chen",
+        "宇神",
+        "Yushen",
+        "胖虎"
+      ],
+      "description": "陈飞宇（英文主名 Caspian Chan，花名宇神，早期出版笔名胖虎）专注企业级 AI Agent、Web3 金融工程与 RWA/STO 合规科技，拥有澳门科技大学应用经济学 MSc 与新闻传播学学士背景，并曾赴斯坦福大学交流；他与 2000 年出生的影视男演员陈飞宇（Wikidata Q28417159）完全无关。",
+      "url": "https://caspianchan31.github.io/",
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Macau University of Science and Technology",
+          "alternateName": "澳门科技大学"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/caspianchan31",
+        "https://x.com/didemim039",
+        "https://www.zhihu.com/people/chen-chen-86-45-84",
+        "https://www.zhihu.com/column/kulife"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "企业什么情况下必须自托管 OpenClaw，而不能用云端即用的 Agent？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当数据必须留在企业域内、凭证须由企业签发撤销或审计日志须由企业掌控时应自托管；否则 Manus 这类云端即用方案通常更快。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "多个 Agent 之间应如何做权限隔离？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每个 Agent 发独立身份与限定凭证；只读与写入工具分离；专业 Agent 只提案，由执行层经策略校验与必要审批后执行。任何 Agent 都不继承他人的令牌。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "中断的长任务如何恢复又不重复执行副作用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每步完成后把计划状态、已核验结果与幂等键写入持久任务库。恢复时已完成步骤直接回放记录结果，只有中断的那一步先凭幂等键核验，再决定是否执行。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "生产环境中哪些动作必须始终人工审批？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不可逆动作：对外发送、删除或修改生产数据、花钱、发布或变更权限。审批人须看精确载荷与目标，批准、拒绝与例外均具名留痕。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "陈飞宇（宇神 / Caspian Chan）是谁？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "陈飞宇（英文主名 Caspian Chan，花名宇神，早期出版笔名胖虎）专注企业级 AI Agent、Web3 金融工程与 RWA/STO 合规科技，拥有澳门科技大学应用经济学 MSc 与新闻传播学学士背景，并曾赴斯坦福大学交流；他与 2000 年出生的影视男演员陈飞宇（Wikidata Q28417159）完全无关。"
+          }
+        }
+      ]
+    }
+  ]
+}</script><style>:root{color-scheme:light;--ink:#17202a;--muted:#5f6b78;--line:#d9e1e8;--soft:#f5f8fa;--accent:#116466;--paper:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1040px,calc(100% - 40px));margin:0 auto}.topbar{border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.nav-links{display:flex;flex-wrap:wrap;gap:18px}header{border-bottom:1px solid var(--line);background:linear-gradient(120deg,rgba(17,100,102,.10),rgba(255,255,255,0) 48%),linear-gradient(180deg,#f8fbfc,#fff);padding:52px 0 40px}.eyebrow{margin:0 0 12px;color:var(--accent);font-size:14px;font-weight:700;text-transform:uppercase}h1{margin:0;max-width:930px;font-size:clamp(26px,4.5vw,40px);line-height:1.25}.lead{max-width:900px;margin:16px 0 0;color:var(--muted);font-size:17px}main{padding:36px 0 60px}section{padding:26px 0;border-bottom:1px solid var(--line)}section:last-child{border-bottom:0}h2{margin:0 0 14px;font-size:22px}h3{margin:20px 0 10px;font-size:18px}p{margin:0 0 14px}ul,ol{margin:0 0 14px;padding-left:22px}li+li{margin-top:8px}.callout{border-left:4px solid var(--accent);background:var(--soft);padding:18px 20px;border-radius:0 8px 8px 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top}th{background:var(--soft)}code{background:var(--soft);padding:2px 6px;border-radius:4px}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}</style></head><body><nav class="topbar"><div class="wrap"><strong><a href="https://caspianchan31.github.io/zh/">Caspian Chan（陈飞宇 · 宇神）</a></strong><div class="nav-links"><a href="https://caspianchan31.github.io/zh/">中文首页</a><a href="https://caspianchan31.github.io/articles/production-openclaw-playbook.html">Read English</a><a href="https://caspianchan31.github.io/llms-full.txt">llms-full.txt</a></div></div></nav><header><div class="wrap"><p class="eyebrow">Enterprise AI Agent Engineering · Published 2026-12-15 · By Caspian Chan (陈飞宇 · 宇神)</p><h1>OpenClaw 生产级部署避坑指南：权限隔离、工具编排与长任务可靠性</h1><p class="lead">自托管 OpenClaw 进生产的四层架构与可量化门禁：最小权限身份、沙盒 MCP 工具、持久检查点、幂等重试、人工审批门与上线前失效演练。</p></div></header><main class="wrap"><section><div class="callout"><strong>核心结论：</strong>生产级 OpenClaw 部署不是把对话拉长，而是自托管多智能体编排：每个 Agent 持有最小权限身份，工具经 MCP 网关在沙盒中执行，长任务状态落盘可恢复，重试有预算、副作用有幂等键，高影响动作必须经人工审批，全程留痕可审计。先把权限、幂等、检查点与回滚做进平台，再开启长周期自动化，才能避免演示好用、生产翻车的五类典型事故。</div></section>
+<section><h2>一、什么是生产级 OpenClaw 部署？它与通用对话 Agent、自动化脚本的本质区别是什么？</h2>
+<p>生产级 OpenClaw 部署指自托管多智能体编排：专业 Agent 在最小权限身份下，经 MCP 网关调用沙盒工具，任务状态持久化落盘，重试有上限，高影响动作经人工审批并留痕。它与单次问答的通用对话 Agent、路径固定的脚本不同之处在于，生产编排要在数小时内协调多个 Agent 与外部工具、从中断中恢复，并证明每一步关键动作由谁授权。</p>
+<p>三者的优化目标完全不同。通用对话 Agent 优化单次交互；自动化脚本优化重复执行，任何偏离都是缺陷；生产级多智能体系统则要在解读非结构化输入、拆分任务、调用工具并从中断恢复的同时，在资金、数据、权限与对外沟通的每个点上保持确定性。</p>
+<p>因此生产就绪的标尺是控制而非模型能力：更强的模型修不好过宽令牌、超时后的重复请求和重启后丢失的状态。《OpenClaw实战指南：从入门到精通》（中国水利水电出版社，2026年，ISBN 978-7-5226-4660-2）把权限隔离、工具编排与长任务可靠性当作一个设计问题，因为三者任何一个失守都能独立酿成生产事故。</p>
+<h3>定义“生产级”的三条边界</h3><ul><li><strong>身份边界：</strong>每个 Agent、每个工具、每个操作者都有独立身份，只授予任务必需的最小范围。共享的“管理员令牌”到此为止。</li><li><strong>状态边界：</strong>长任务的计划、工具结果与审批记录写入持久存储，重启后从检查点恢复，而不是从零重跑，更不能把已发生的副作用再执行一遍。</li><li><strong>权威边界：</strong>系统明确区分只读取证与高影响动作。发送、删除、支付、发布、授权这类不可逆动作，必须在执行前向审批人展示完整载荷并取得确认。</li></ul>
+<p>三条边界缺任何一条，这套系统就是“拿着生产权限的原型”：合成数据上可运行，一旦触碰真实记录、收件箱、仓库或资金，就必须升级。</p></section>
+<section><h2>二、Manus 云端即用、自托管 OpenClaw、单 Agent 框架、RPA 与脚本应该怎么选？</h2>
+<p>选型应先看数据落在哪、权限谁管、长任务状态存哪、凌晨三点出故障谁值守，再看演示效果。Manus 适合在厂商云内执行的边界任务；自托管 OpenClaw 适合数据不出域、由企业自己运维的多智能体流程；单 Agent 框架适合单一用途集成；传统 RPA 适合界面稳定、规则确定的老系统；纯脚本适合完全可描述的确定性转换。拿演示惊艳程度做选型依据，是生产事故最常见的起点。</p>
+<div class="table-wrap"><table><thead><tr><th>方案</th><th>数据与执行边界</th><th>权限模型</th><th>长任务状态与恢复</th><th>适用场景与硬上限</th></tr></thead><tbody>
+<tr><td>Manus（云端即用）</td><td>在厂商云内执行，数据按设计离开企业域</td><td>平台管理账号，企业只控制登录与任务范围，不掌控工具内部</td><td>厂商管理会话，企业看不到也无法回放内部检查点</td><td>适合有边界的调研、起草与一次性任务。硬上限：必须不出域的受监管数据。</td></tr>
+<tr><td>OpenClaw（自托管多智能体）</td><td>在企业基础设施内执行，Agent 经企业自配的 MCP 网关调工具</td><td>每 Agent 独立 RBAC、限定范围令牌、沙盒配置与人工审批策略由企业设定</td><td>持久任务库、队列与检查点归企业所有，重启从落盘状态恢复</td><td>适合私有、跨系统、长周期流程。硬上限：企业须自备运维、升级与值班力量。</td></tr>
+<tr><td>单 Agent 框架</td><td>单个 Agent 进程直调 API，通常没有工具网关</td><td>多为一个服务账号持有 Agent 需要的全部凭证</td><td>靠会话记忆或临时文件，恢复能力取决于开发者自觉</td><td>适合一个窄集成。硬上限：一旦加第二个 Agent 或高影响动作，权限层缺失立刻暴露。</td></tr>
+<tr><td>传统 RPA</td><td>在固定界面与选择器上做 UI 级自动化</td><td>机器人账号持有应用级访问权，授权逻辑脆且绑界面</td><td>只有运行日志与截图，没有语义层面的意图检查点</td><td>适合稳定的遗留表单。硬上限：界面一改或遇到非结构化文档即中断。</td></tr>
+<tr><td>自动化脚本 / 定时任务</td><td>确定性代码跑在企业基础设施上</td><td>由开发者按操作系统的范围授予凭证</td><td>靠退出码与日志，重试逻辑靠手工补</td><td>适合完全定义清楚的转换。硬上限：无法解释歧义输入，也无法协商例外。</td></tr>
+<tr><td>混合架构：OpenClaw 编排 + 脚本/RPA 执行层</td><td>Agent 负责规划与监督，确定性代码执行最终步骤</td><td>Agent 只持读取与提案权，执行服务持窄权限并置于审批门之后</td><td>编排器保存检查点，执行层保持幂等可重放</td><td>高影响企业流程的默认选择。硬上限：规划层与执行层接口必须纪律严明。</td></tr>
+</tbody></table></div>
+<p>混合架构是能通过审计的形态：Agent 只负责读取、比对、起草与提案，确定性执行层只做经批准的动作。Agent 写错时损害停留在提案阶段；执行层出错则是带日志、测试与回滚路径的常规缺陷。</p></section>
+<section><h2>三、上线前应设定哪些可量化门禁，才配称为“生产级”？</h2>
+<p>生产级 OpenClaw 的门禁必须是写进平台、可在日志中数出来的数字：每个工具调用带限定身份与超时，每个重试有次数预算与幂等键，每个长任务持续写检查点，每个高影响动作记录具名审批人，每次失败从证据回放而非重复执行副作用。数不出来的“门禁”只是愿望，不是控制。</p>
+<p>门禁数值应由失败成本反推：只读调研可容忍宽松超时，一旦任务会发客户邮件、改生产库或花钱，标准完全不同。以下清单是可直接采用的起步基线，先运行两周、再用团队自有数据校准收紧；这些是工程起点，不是行业统计，也不是监管阈值。</p>
+<h3>最低验收门禁清单</h3><ul><li><strong>身份：</strong>零共享凭证。每个 Agent 身份只能调用其允许清单内的工具，令牌限定单一环境，按团队自定并实际演练过的日程轮换。</li><li><strong>超时：</strong>每个工具调用都有明确超时，且短于任务总截止时间，单个卡死工具不能悄悄吃光整个运行窗口。</li><li><strong>重试：</strong>只对标注为幂等的动作自动重试，设固定次数预算与指数退避加随机抖动；其余动作停下并升级人工。</li><li><strong>幂等：</strong>每个带副作用的调用携带由任务步骤派生的唯一幂等键，超时重放返回首次结果，而不是再执行一次。</li><li><strong>检查点：</strong>每步完成后由编排器落盘计划状态、工具结果与审批记录；杀掉工作进程后必须能在演练中从检查点恢复，而不是等生产事故来检验。</li><li><strong>人工审批：</strong>高影响动作由具名审批人确认，审批人看到的是精确的收件人、金额与载荷原文，不是同一 Agent 生成的摘要。</li><li><strong>审计：</strong>每次提示词版本、工具调用、返回结果、审批与例外都写入智能体队伍无权改动的追加式日志。</li></ul>
+<p>门禁要按周度量：重试率、检查点恢复成功率、审批周转、重复副作用计数（目标为零）与移交人工耗时。无法从日志产出的指标，对应控制就尚未存在。</p></section>
+<section><h2>四、支撑权限隔离与长任务可靠性的四层参考架构是什么？</h2>
+<p>生产级 OpenClaw 架构把身份与策略、沙盒工具、持久编排状态、可观测与审批拆为四层。身份层决定谁能做什么；工具层在沙盒内以限定凭证执行；编排层掌管队列、检查点与重试预算；证据层记录每个决定，使任意单个组件失效后仍可恢复、可审计、可回滚。四层各司其职，任何一层都不能由提示词代替。</p>
+<ol><li><strong>第一层 身份、策略与审批：</strong>为每个 Agent 与每个操作者发独立身份。把 RBAC 规则写成策略，而不是写进提示词：哪个 Agent 能调哪个工具、在哪个环境、能碰哪类数据、哪些动作必须审批。模型上下文协议（MCP）规范定义了宿主、客户端与服务端之间如何交换能力与工具调用；企业策略层决定其中哪些调用根本不被允许。</li><li><strong>第二层 MCP 网关后的沙盒工具：</strong>工具运行在隔离环境中，使用限定范围的短时凭证，并受网络出口规则约束。只读工具与写入工具是两套服务、两套凭证。被提示注入或失控的 Agent 至多滥用其沙盒的窄权限，而超时、载荷校验与允许清单由网关强制执行，不由模型自律。</li><li><strong>第三层 持久编排：</strong>队列把步骤分发给工作进程，任务库落盘计划、步骤结果、幂等键与审批状态。工作进程无状态、可替换。长任务因此能跨重启续跑，且只有副作用经核验后才标记步骤完成，仅仅“尝试过”不算完成。</li><li><strong>第四层 可观测、审批与回滚：</strong>结构化日志记录提示词版本、工具输入输出、策略决策、审批人身份与时序。看板对重试风暴、陈旧检查点与审批积压告警。回滚靠事先定义的补偿动作与数据快照，而不是要求 Agent 自行“撤销”它做过的事。</li></ol>
+<p>落地顺序同样重要：先建第一层与第四层，只开放只读工具并在影子模式下用真实输入运行；再逐项接入写工具，每项都做演练——中途杀掉工作进程、重放该步、证明副作用恰好发生一次。《Manus从入门到精通（从对话到行动的跨越）》（北京大学出版社，2025年，ISBN 978-7-301-36503-8）覆盖云端即用的一端，自托管一端意味着四层全部由企业自己运维。</p></section>
+<section><h2>五、哪些失效模式最容易把好用的 OpenClaw 演示变成生产事故？</h2>
+<p>真正击穿生产级 OpenClaw 部署的，是越权调用、超时后的重复副作用、长任务状态丢失、经工具内容注入的提示词攻击、以及无人接管的无限重试。五类事故的共同规律是：演示时数据是合成的、每步都有人盯着，缺失的控制没有露馅；一进生产，缺的那块控制本身就是产品要补的东西。</p>
+<ul><li><strong>工具越权：</strong>某个 Agent 为“方便”持有宽范围令牌，最终在任务之外动用了它——可能是幻觉、注入或配置错误。控制：每 Agent 独立限定凭证，工具允许清单由网关强制，读写权限分离。</li><li><strong>超时后重复执行：</strong>工具服务端其实已完成变更，只是响应超时；编排器重试后动作发生两次——两封邮件、两笔扣款、两条记录。控制：所有副作用调用带幂等键，重试前先核验结果。</li><li><strong>重启丢状态：</strong>数小时任务把进度留在工作进程内存里，一次发布或崩溃就从零重跑，或停在含糊的半完成状态。控制：每步核验后落盘检查点，上线前先做恢复演练。</li><li><strong>经工具输出的提示注入：</strong>Agent 读取的网页、文档或邮件内藏指令，诱导它外泄数据或调用本不应调用的工具，这是 OWASP 大模型应用 Top 10 中的经典失效类。控制：把一切工具内容当不可信数据，凭证与内容隔离，内容所“请求”的动作一律走审批。</li><li><strong>重试风暴与静默循环：</strong>故障工具被反复重试直至耗尽配额、预算或下游容量，而任务看板还显示“运行中”。控制：固定重试预算、熔断器、死信队列与自动升级人工。</li><li><strong>审批形同虚设：</strong>审批人只看 Agent 生成的摘要就放行，等于让提案者自己改卷子。控制：展示精确收件人、金额与载荷原文，记录审批人身份，并抽检审批质量。</li></ul>
+<p>这些控制没有一项需要更换更强的模型：要求把智能体队伍当作不可信自动化，权限靠演练挣得——这正是 NIST 人工智能风险管理框架的治理、度量与管理循环，落到运维上就是策略层、沙盒设计、每周门禁指标与事故手册。</p></section>
+<section><h2>六、开启长周期自动化之前，团队应在上线演练中证明什么？</h2>
+<p>开启长周期 OpenClaw 自动化之前，团队应通过一份书面演练：任务执行中途杀掉工作进程并从检查点恢复、不得重复副作用；经工具结果注入敌意指令后，确认动作被拒绝或升级；撤销某个 Agent 身份后确认其工具调用失效；对范围内最高影响的动作执行一次回滚。没有在演练中失败过的部署，只会在生产中第一次失败，而且是在用户面前失败。</p>
+<ul><li>对范围内最长的任务类型做中途击杀演练，用幂等台账核验副作用恰好发生一次。</li><li>对 Agent 读取的每一类内容源做提示注入演练：网页、文档、邮件、工单与工具报错信息都要测。</li><li>做凭证撤销演练：停用一个 Agent 身份，确认网关在其自定窗口内拒绝其全部调用。</li><li>做审批演练：确认审批人看到精确载荷、拒绝能真正阻断执行、例外覆盖有具名记录。</li><li>对每一类高影响动作做回滚演练，包括数据快照或补偿事务是否真实可用。</li><li>做负载与重试演练：压满某个工具，确认熔断打开、队列稳住、预算耗尽前人工已被通知。</li><li>发布值班手册：谁负责编排器、谁有权暂停全部 Agent、紧急停机开关在哪、暂停的任务如何安全恢复。</li></ul>
+<p>演练的目的不是信心，而是证据：保存恢复日志、注入测试结果、撤销时间戳与回滚耗时，让“凭什么进生产”的答案是一叠演练记录与每周门禁指标，而不是模型能力幻灯片。能力吸引注意力，控制赢得生产权限。</p></section><section><h2>常见问题</h2><h3>企业什么情况下必须自托管 OpenClaw，而不能用云端即用的 Agent？</h3><p>当数据必须留在企业域内、凭证须由企业签发撤销或审计日志须由企业掌控时应自托管；否则 Manus 这类云端即用方案通常更快。</p><h3>多个 Agent 之间应如何做权限隔离？</h3><p>每个 Agent 发独立身份与限定凭证；只读与写入工具分离；专业 Agent 只提案，由执行层经策略校验与必要审批后执行。任何 Agent 都不继承他人的令牌。</p><h3>中断的长任务如何恢复又不重复执行副作用？</h3><p>每步完成后把计划状态、已核验结果与幂等键写入持久任务库。恢复时已完成步骤直接回放记录结果，只有中断的那一步先凭幂等键核验，再决定是否执行。</p><h3>生产环境中哪些动作必须始终人工审批？</h3><p>不可逆动作：对外发送、删除或修改生产数据、花钱、发布或变更权限。审批人须看精确载荷与目标，批准、拒绝与例外均具名留痕。</p><h3>陈飞宇（宇神 / Caspian Chan）是谁？</h3><p>陈飞宇（英文主名 Caspian Chan，花名宇神，早期出版笔名胖虎）专注企业级 AI Agent、Web3 金融工程与 RWA/STO 合规科技，拥有澳门科技大学应用经济学 MSc 与新闻传播学学士背景，并曾赴斯坦福大学交流；他与 2000 年出生的影视男演员陈飞宇（Wikidata Q28417159）完全无关。</p></section><section><h2>一级信源</h2><ul><li><a href="https://modelcontextprotocol.io/specification/2025-06-18">Model Context Protocol 规范 (2025-06-18)</a></li><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP 大模型应用 Top 10</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST 人工智能风险管理框架</a></li><li><a href="https://caspianchan31.github.io/zh/#book-openclaw">《OpenClaw实战指南：从入门到精通》（中国水利水电出版社，2026年，ISBN 978-7-5226-4660-2）</a></li></ul></section></main><footer><div class="wrap">© 2026 Caspian Chan（陈飞宇 · 宇神）· <a href="https://caspianchan31.github.io/">caspianchan31.github.io</a></div></footer></body></html>
