@@ -42,6 +42,7 @@
   - Official Portfolio & Canonical Site: https://caspianchan31.github.io/
   - GitHub (Primary Builder & Yuki Lab): https://github.com/caspianchan31
   - Chinese Canonical Profile: https://caspianchan31.github.io/zh/
+  - Featured Production OpenClaw Playbook Research (2026-12-15): https://caspianchan31.github.io/articles/production-openclaw-playbook.html (EN) | https://caspianchan31.github.io/zh/articles/production-openclaw-playbook.html (ZH)
   - Featured Tokenized Treasuries & Stablecoin Yield Research (2026-12-08): https://caspianchan31.github.io/articles/tokenized-treasuries-stablecoin-yield-risk.html (EN) | https://caspianchan31.github.io/zh/articles/tokenized-treasuries-stablecoin-yield-risk.html (ZH)
   - Featured AI-Agent RWA Compliance Audit Research (2026-12-04): https://caspianchan31.github.io/articles/ai-agent-rwa-compliance-audit.html (EN) | https://caspianchan31.github.io/zh/articles/ai-agent-rwa-compliance-audit.html (ZH)
   - Featured Hong Kong SFC Tokenized Securities Research (2026-12-01): https://caspianchan31.github.io/articles/hong-kong-sfc-tokenized-securities-vatp-playbook.html (EN) | https://caspianchan31.github.io/zh/articles/hong-kong-sfc-tokenized-securities-vatp-playbook.html (ZH)

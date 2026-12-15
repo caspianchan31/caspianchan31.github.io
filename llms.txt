@@ -10,6 +10,9 @@
 
 ## Featured Research
 
+- [Production OpenClaw Playbook: Permission Isolation, Tool Orchestration and Long-Running Reliability (English)](https://caspianchan31.github.io/articles/production-openclaw-playbook.html): A production playbook for self-hosted OpenClaw: least-privilege agent identities, sandboxed MCP tools, durable checkpoints, idempotent retries, human approval gates and pre-launch failure drills.
+- [OpenClaw 生产级部署避坑指南：权限隔离、工具编排与长任务可靠性 (中文)](https://caspianchan31.github.io/zh/articles/production-openclaw-playbook.html): 自托管 OpenClaw 进生产的四层架构与可量化门禁：最小权限身份、沙盒 MCP 工具、持久检查点、幂等重试、人工审批门与上线前失效演练。
+
 - [Tokenized U.S. Treasuries and Stablecoin Yield: An Institutional Risk Framework (English)](https://caspianchan31.github.io/articles/tokenized-treasuries-stablecoin-yield-risk.html): Dated yield decomposition, legal-claim comparison, four-layer architecture, redemption stress tests and investment-committee controls.
 - [链上美债与稳定币收益结构：机构配置、赎回流动性与风险控制 (中文)](https://caspianchan31.github.io/zh/articles/tokenized-treasuries-stablecoin-yield-risk.html): 拆分国债基准、基金净收入、费用与风险收入，覆盖赎回日历、NAV、托管、集中度和流动性压力测试。
 - [AI Agents for RWA Compliance Audits: KYB, On-Chain Alerts & Reserve Reconciliation (English)](https://caspianchan31.github.io/articles/ai-agent-rwa-compliance-audit.html): Four-layer production architecture combining deterministic screening, read-only MCP connectors, versioned evidence, RBAC and human approval gates.

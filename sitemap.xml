@@ -123,4 +123,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://caspianchan31.github.io/articles/production-openclaw-playbook.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://caspianchan31.github.io/articles/production-openclaw-playbook.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://caspianchan31.github.io/zh/articles/production-openclaw-playbook.html" />
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://caspianchan31.github.io/zh/articles/production-openclaw-playbook.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://caspianchan31.github.io/articles/production-openclaw-playbook.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://caspianchan31.github.io/zh/articles/production-openclaw-playbook.html" />
+    <lastmod>2026-12-15</lastmod>
+  </url>
 </urlset>
