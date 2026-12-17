@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Feiyu Chen (陈飞宇) — Researcher &amp; Founder</title>
+<meta name="description" content="Feiyu Chen (陈飞宇) — Founder & Independent Researcher at 4131 Super Intelligence Lab / Kiri Atelier. Visiting Scholar, Stanford University. Computational garment fabrication, physics-in-the-loop simulation, AI agents, and on-device multimodal inference." />
+<link rel="canonical" href="https://caspianchan31.github.io/research/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Feiyu Chen",
+  "alternateName": ["陈飞宇", "Caspian Chan"],
+  "jobTitle": "Founder & Independent Researcher",
+  "affiliation": [
+    {"@type": "Organization", "name": "4131 Super Intelligence Lab"},
+    {"@type": "Organization", "name": "Kiri Atelier"}
+  ],
+  "alumniOf": [
+    {"@type": "CollegeOrUniversity", "name": "Macau University of Science and Technology"}
+  ],
+  "url": "https://caspianchan31.github.io/research/",
+  "email": "mailto:chenfeiyu0128@163.com",
+  "sameAs": [
+    "https://caspianchan31.github.io/",
+    "https://github.com/caspianchan31",
+    "https://x.com/didemim039",
+    "https://kiri.nonetplay.site"
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #faf9f5;
+    --surface: #ffffff;
+    --surface-soft: #f3f1ea;
+    --ink: #171a21;
+    --ink-2: #434956;
+    --muted: #6c7380;
+    --line: #e4e0d6;
+    --line-strong: #cfc9bc;
+    --accent: #1a3a6b;
+    --accent-hover: #0e2447;
+    --ochre: #8c6626;
+    --ochre-bg: #f6efe1;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", "STSong", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --maxw: 960px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; transition: color 0.15s ease; }
+  a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(250, 249, 245, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 13px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+  .brand span { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13.5px;
+  }
+  .nav-links { display: flex; gap: 18px; }
+  .nav-links a { color: var(--ink-2); font-weight: 500; }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+  .lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .lang-btn.active { background: var(--ink); color: #fff; }
+
+  /* Main Container */
+  main {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 228px;
+    gap: 44px;
+    align-items: start;
+    padding-bottom: 42px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ochre);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: 38px;
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .hero h1 .cn {
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 10px;
+  }
+  .hero-role {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+  }
+  .hero-edu-line {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .hero-bio {
+    color: var(--ink-2);
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  .interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 18px 0 22px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+  .links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 500;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none !important;
+    transition: transform 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .link-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .link-pill.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .link-pill.primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #fff;
+  }
+
+  /* Editorial Monogram / Portrait Frame */
+  .portrait-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 8px 28px rgba(23, 26, 33, 0.04);
+  }
+  .monogram-frame {
+    aspect-ratio: 4 / 5;
+    border-radius: 6px;
+    background: linear-gradient(155deg, #1b2433 0%, #141a24 100%);
+    color: #f4efe4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .monogram-frame::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(244, 239, 228, 0.18);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  .monogram-top {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: rgba(244, 239, 228, 0.65);
+    display: flex;
+    justify-content: space-between;
+  }
+  .monogram-center {
+    text-align: center;
+    padding: 10px 0;
+  }
+  .monogram-letters {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: #faf6ed;
+  }
+  .monogram-sub {
+    font-family: var(--serif);
+    font-size: 14px;
+    letter-spacing: 0.28em;
+    color: #d6ba80;
+    margin-top: 8px;
+    padding-left: 0.28em;
+  }
+  .monogram-foot {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(244, 239, 228, 0.6);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .portrait-meta {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .portrait-meta strong { color: var(--ink); display: block; font-size: 12.5px; }
+
+  /* Sections */
+  section {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  section:last-of-type { border-bottom: none; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .sec-head .sec-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Featured Paper Card */
+  .paper-featured {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 24px rgba(23, 26, 33, 0.035);
+  }
+  .paper-venue {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .badge-venue {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: #edf2fa;
+    color: var(--accent);
+    border: 1px solid #d5e0f2;
+  }
+  .badge-status {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--ochre-bg);
+    color: var(--ochre);
+    border: 1px solid #e6d6b5;
+  }
+  .paper-title {
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .paper-authors {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin-bottom: 14px;
+  }
+  .paper-authors strong { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .teaser-wrap {
+    margin: 16px 0 18px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #efede8;
+  }
+  .teaser-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.25s ease;
+  }
+  .teaser-wrap:hover img { transform: scale(1.012); }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .metric-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .metric-box .mv {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .metric-box .mk {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .paper-desc {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    margin-bottom: 16px;
+  }
+  .paper-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--sans);
+    text-decoration: none !important;
+    transition: border-color 0.14s, color 0.14s, background 0.14s;
+  }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); background: #f4f7fc; }
+  .mini-btn.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mini-btn.solid:hover { background: var(--accent-hover); color: #fff; }
+
+  /* Secondary Research Entry */
+  .paper-item {
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .paper-item h3 {
+    font-family: var(--serif);
+    font-size: 17.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .paper-item p { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+
+  /* Systems 2-col */
+  .systems-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 22px;
+    align-items: center;
+  }
+  .sys-preview {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: 0 6px 24px rgba(23, 26, 33, 0.04);
+  }
+  .sys-preview img { display: block; width: 100%; height: auto; }
+  .sys-list { display: flex; flex-direction: column; gap: 14px; }
+  .sys-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .sys-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .sys-card h3 { font-family: var(--serif); font-size: 17px; color: var(--ink); }
+  .sys-card .yr { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .sys-card p { font-size: 13.8px; color: var(--ink-2); margin-bottom: 10px; }
+
+  /* Books Grid */
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .book-card {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    align-items: start;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .book-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .book-cover {
+    aspect-ratio: 3 / 4.2;
+    border-radius: 4px;
+    padding: 9px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #f8f5ee;
+    position: relative;
+    box-shadow: -2px 3px 10px rgba(0, 0, 0, 0.12), inset 3px 0 0 rgba(255, 255, 255, 0.16);
+  }
+  .book-cover.c-pk { background: linear-gradient(160deg, #1b365d 0%, #10233e 100%); }
+  .book-cover.c-th { background: linear-gradient(160deg, #4a235a 0%, #2d1438 100%); }
+  .book-cover.c-cw { background: linear-gradient(160deg, #1f4b43 0%, #122e29 100%); }
+  .book-cover.c-rb { background: linear-gradient(160deg, #3c3f48 0%, #22252b 100%); }
+  .book-cover .bc-yr { font-family: var(--mono); font-size: 9.5px; opacity: 0.72; }
+  .book-cover .bc-t { font-family: var(--serif); font-size: 11.5px; font-weight: 700; line-height: 1.35; }
+  .book-cover .bc-p { font-size: 8.5px; opacity: 0.78; letter-spacing: 0.03em; }
+  .book-info h3 { font-family: var(--serif); font-size: 16.5px; line-height: 1.35; color: var(--ink); margin-bottom: 4px; }
+  .book-pub { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+  .book-desc { font-size: 13.2px; color: var(--ink-2); line-height: 1.58; }
+  .book-badge {
+    display: inline-block;
+    margin-top: 7px;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--ochre-bg);
+    color: var(--ochre);
+    border: 1px solid #e6d6b5;
+  }
+
+  /* Education & Experience */
+  .cv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .cv-col h3 {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .cv-item { margin-bottom: 16px; }
+  .cv-item:last-child { margin-bottom: 0; }
+  .cv-org { font-weight: 700; font-size: 15px; color: var(--ink); }
+  .cv-role { font-size: 14px; color: var(--accent); font-weight: 500; margin-top: 1px; }
+  .cv-detail { font-size: 13.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.58; }
+
+  /* Footer */
+  footer {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 22px 24px 44px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .draft-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-2);
+  }
+
+  /* Modal (3-View Lightbox & BibTeX) */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 18, 24, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border-radius: 10px;
+    max-width: 980px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .modal-head h3 { font-family: var(--serif); font-size: 18px; }
+  .modal-close {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .modal-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .modal-tab {
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--ink-2);
+  }
+  .modal-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .modal-img { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; }
+  pre.bibtex {
+    background: #171a21;
+    color: #e8ecf4;
+    padding: 16px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+
+  /* Responsive */
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 26px; }
+    .portrait-card { max-width: 240px; }
+    .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+    .systems-grid, .books-grid, .cv-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 31px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">Feiyu Chen <span>陈飞宇</span></a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#research" data-en="Research" data-zh="研究与论文">Research</a>
+        <a href="#systems" data-en="Systems" data-zh="代表系统">Systems</a>
+        <a href="#books" data-en="Books" data-zh="出版专著">Books</a>
+        <a href="#background" data-en="Background" data-zh="学历与经历">Background</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero / Academic Profile -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow" data-en="Independent Researcher &amp; Technical Author" data-zh="独立研究者 · 创始人 · 技术专著作者">Independent Researcher &amp; Technical Author</div>
+      <h1>Feiyu Chen <span class="cn">陈飞宇</span></h1>
+      <div class="hero-role" data-en="Founder, 4131 Super Intelligence Lab &amp; Kiri Atelier" data-zh="创始人，4131 Super Intelligence Lab / Kiri · 裁雾">Founder, 4131 Super Intelligence Lab &amp; Kiri Atelier</div>
+      <div class="hero-edu-line" data-en="Visiting Scholar, Stanford University · M.A. &amp; B.A., Macau University of Science and Technology" data-zh="斯坦福大学访问学者 · 澳门科技大学硕士（应用经济学）&amp; 本科（新闻传播）">Visiting Scholar, Stanford University · M.A. &amp; B.A., Macau University of Science and Technology</div>
+
+      <p class="hero-bio" data-en="My work focuses on computational garment fabrication, physics-in-the-loop cloth simulation, autonomous AI agents, and on-device multimodal inference. At Kiri Atelier, I build closed-loop pattern design systems that enforce 100% geometric correspondence between 1:1 fabrication-ready CAD sewing patterns and physically simulated multi-layer 3D garments." data-zh="我的研究与工程工作聚焦于计算服装制造、物理闭环布料仿真、自主 AI Agent 及端侧多模态推理。在 Kiri · 裁雾，我主导构建物理闭环打版系统，让 1:1 可裁缝矢量纸样与多层真实物理 3D 成衣保持 100% 几何同源，彻底解决 AI 打版“看着好看却穿不上身”的难题。">
+        My work focuses on computational garment fabrication, physics-in-the-loop cloth simulation, autonomous AI agents, and on-device multimodal inference. At Kiri Atelier, I build closed-loop pattern design systems that enforce 100% geometric correspondence between 1:1 fabrication-ready CAD sewing patterns and physically simulated multi-layer 3D garments.
+      </p>
+      <p class="hero-bio" data-en="Previously, I worked on product and multi-agent systems across AI and Web3 ventures (including Conflux and OKX) and authored three published technical books with Peking University Press, Tsinghua University Press, and China Water &amp; Power Press." data-zh="此前曾在 Conflux、OKX 及多个 AI / Web3 团队担任产品负责人，从 0 到 1 主导企业级多 Agent 平台及多款出海 AI 产品，并在北京大学出版社、清华大学出版社与中国水利水电出版社正式出版三部技术专著。">
+        Previously, I worked on product and multi-agent systems across AI and Web3 ventures (including Conflux and OKX) and authored three published technical books with Peking University Press, Tsinghua University Press, and China Water &amp; Power Press.
+      </p>
+
+      <div class="interests">
+        <span class="tag">cs.CV · 3D Garment</span>
+        <span class="tag">cs.GR · Computational Fabrication</span>
+        <span class="tag">cs.AI · Physics-in-the-Loop Agents</span>
+        <span class="tag">On-Device Multimodal AI</span>
+        <span class="tag">Embodied Intelligence</span>
+      </div>
+
+      <div class="links-row">
+        <a class="link-pill primary" href="mailto:chenfeiyu0128@163.com">Email</a>
+        <a class="link-pill" href="https://github.com/caspianchan31" target="_blank" rel="noopener">GitHub</a>
+        <a class="link-pill" href="https://x.com/didemim039" target="_blank" rel="noopener">X / Twitter</a>
+        <a class="link-pill" href="https://kiri.nonetplay.site" target="_blank" rel="noopener">Kiri Atelier</a>
+        <button class="link-pill" id="btn-open-bib" type="button" data-en="Citation / BibTeX" data-zh="论文引用 BibTeX">Citation / BibTeX</button>
+      </div>
+    </div>
+
+    <aside class="portrait-card">
+      <div class="monogram-frame" aria-label="Feiyu Chen monogram">
+        <div class="monogram-top">
+          <span>4131 LAB</span>
+          <span>KIRI</span>
+        </div>
+        <div class="monogram-center">
+          <div class="monogram-letters">FC</div>
+          <div class="monogram-sub">陈飞宇</div>
+        </div>
+        <div class="monogram-foot">
+          COMPUTATIONAL FABRICATION<br />&amp; AUTONOMOUS AGENTS
+        </div>
+      </div>
+      <div class="portrait-meta">
+        <strong data-en="Affiliation" data-zh="研究与实验室">Affiliation</strong>
+        <span data-en="4131 Super Intelligence Lab · Kiri Atelier" data-zh="4131 Super Intelligence Lab · Kiri 裁雾">4131 Super Intelligence Lab · Kiri Atelier</span>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Research & Preprints -->
+  <section id="research">
+    <div class="sec-head">
+      <h2 data-en="Research &amp; Preprints" data-zh="研究工作与在研论文">Research &amp; Preprints</h2>
+      <span class="sec-note">cs.CV · cs.GR · cs.AI</span>
+    </div>
+
+    <article class="paper-featured">
+      <div class="paper-venue">
+        <span class="badge-venue">arXiv Target: cs.CV / cs.GR / cs.AI</span>
+        <span class="badge-status" data-en="Preprint in Preparation · 2026" data-zh="论文成稿与实缝验证中 · 2026">Preprint in Preparation · 2026</span>
+      </div>
+      <h3 class="paper-title">Kiri-PhysPattern: Physics-in-the-Loop Multi-Layer Sewing Pattern Generation and Live Editing for Complex Costumes</h3>
+      <div class="paper-authors"><strong>Feiyu Chen</strong> · Kiri Atelier / 4131 Super Intelligence Lab</div>
+
+      <div class="teaser-wrap">
+        <img src="assets/kiri_4garments_teaser.jpg" alt="Four physics-verified multi-layer costume garments from Kiri-PhysPattern" />
+      </div>
+
+      <p class="paper-desc" data-en="Open-loop neural pattern generators frequently produce unwearable millimeter-scale defects—strangled necklines, negative bust ease, truncated back lengths, and unmatched seams—while 3D avatar try-on models lack cuttable 2D CAD patterns. Kiri-PhysPattern introduces an automated physical wearability gate (fitted parametric mannequin + full-body and self-collision cloth simulation via Projected Newton / NeDO) coupled with iterative geometric repair and 60-frame multi-layer outer cloth collision, ensuring 100% same-source 1:1 A0/A4/DXF patterns and real-time natural-language pattern editing." data-zh="现有开环 AI 打版模型普遍存在领口勒脖、胸围负松量、后背偏短、接缝错位等硬伤，而纯 3D 换装模型则缺乏可裁剪的 2D 纸样。Kiri-PhysPattern 提出自动化真人台物理试穿体检闭环（参数化人台拟合 + Projected Newton / NeDO 全身与自碰撞解算），将毫米级受力缺陷回传自动修版，并结合 60 帧双层外衣真实重力碰撞，实现 1:1 可打印 A0/A4/DXF 图纸、多层 3D 成衣与自然语言口语改版的 100% 同源同步。">
+        Open-loop neural pattern generators frequently produce unwearable millimeter-scale defects—strangled necklines, negative bust ease, truncated back lengths, and unmatched seams—while 3D avatar try-on models lack cuttable 2D CAD patterns. Kiri-PhysPattern introduces an automated physical wearability gate (fitted parametric mannequin + full-body and self-collision cloth simulation via Projected Newton / NeDO) coupled with iterative geometric repair and 60-frame multi-layer outer cloth collision, ensuring 100% same-source 1:1 A0/A4/DXF patterns and real-time natural-language pattern editing.
+      </p>
+
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="mv">0 / 0</div>
+          <div class="mk" data-en="Crossings &amp; Tightness Alarms" data-zh="人体穿模 / 勒身报警">Crossings &amp; Tightness Alarms</div>
+        </div>
+        <div class="metric-box">
+          <div class="mv">0.38%–1.09%</div>
+          <div class="mk" data-en="Global p95 Cloth Strain (4 Sets)" data-zh="四套实测 p95 应变区间">Global p95 Cloth Strain (4 Sets)</div>
+        </div>
+        <div class="metric-box">
+          <div class="mv">2.66 mm</div>
+          <div class="mk" data-en="NeDO vs. Newton Median Diff" data-zh="NeDO 双求解器中位误差">NeDO vs. Newton Median Diff</div>
+        </div>
+        <div class="metric-box">
+          <div class="mv">&le; 1.0 mm</div>
+          <div class="mk" data-en="2D Seam-Length Residual" data-zh="2D 同源接缝残差">2D Seam-Length Residual</div>
+        </div>
+      </div>
+
+      <div class="paper-actions">
+        <button class="mini-btn solid" type="button" id="btn-open-gallery" data-en="Inspect 4-Garment 3-View Physics Renders" data-zh="查看 4 套双层真物理三视图">Inspect 4-Garment 3-View Physics Renders</button>
+        <a class="mini-btn" href="https://kiri.nonetplay.site" target="_blank" rel="noopener" data-en="Live Platform (Kiri Atelier)" data-zh="访问线上平台（Kiri · 裁雾）">Live Platform (Kiri Atelier)</a>
+        <button class="mini-btn" type="button" id="btn-open-bib-2">BibTeX</button>
+      </div>
+    </article>
+
+    <article class="paper-item">
+      <div class="paper-venue">
+        <span class="badge-venue">Patent Technical Disclosure · On-Device AI</span>
+        <span class="badge-status">2025–2026</span>
+      </div>
+      <h3 data-en="Offline Real-Time Simultaneous Interpretation via Multi-Model Collaboration on Mobile Devices" data-zh="一种基于移动端多模型协同的离线实时同声传译方法及系统（发明专利交底）">Offline Real-Time Simultaneous Interpretation via Multi-Model Collaboration on Mobile Devices</h3>
+      <p data-en="Architects a five-stage lock-free concurrent pipeline (Adaptive VAD &rarr; Two-Stage Semantic Endpointing &rarr; On-Device ASR &rarr; Streaming Local LLM Translation with Multi-Stage Hallucination Filtering &rarr; Sentence-Level TTS with Echo Suppression) co-resident within iOS ~4 GB Jetsam memory bounds, shipped in production as NoNetPlay." data-zh="在 iOS 约 4 GB Jetsam 严格内存上限内，设计“自适应 VAD → 语义两级端点检测 → 端侧 ASR → 端侧 LLM 流式翻译与多级幻觉过滤 → 句级 TTS 与回声抑制”五阶段无锁并发流水线，已落地于全离线语音同传应用 NoNetPlay。">
+        Architects a five-stage lock-free concurrent pipeline (Adaptive VAD &rarr; Two-Stage Semantic Endpointing &rarr; On-Device ASR &rarr; Streaming Local LLM Translation with Multi-Stage Hallucination Filtering &rarr; Sentence-Level TTS with Echo Suppression) co-resident within iOS ~4 GB Jetsam memory bounds, shipped in production as NoNetPlay.
+      </p>
+    </article>
+  </section>
+
+  <!-- Selected Systems -->
+  <section id="systems">
+    <div class="sec-head">
+      <h2 data-en="Selected Systems" data-zh="代表系统与开源工程">Selected Systems</h2>
+      <span class="sec-note" data-en="Production &amp; Research Prototypes" data-zh="线上产品与研究原型">Production &amp; Research Prototypes</span>
+    </div>
+
+    <div class="systems-grid">
+      <div class="sys-preview">
+        <img src="assets/kiri_live_3d_ui.jpg" alt="Kiri Live 3D Fitting Room and natural-language pattern editor interface" />
+      </div>
+      <div class="sys-list">
+        <div class="sys-card">
+          <div class="sys-card-top">
+            <h3 data-en="Kiri Atelier (Kiri · 裁雾)" data-zh="Kiri · 裁雾（物理验版打版平台）">Kiri Atelier (Kiri · 裁雾)</h3>
+            <span class="yr">2026</span>
+          </div>
+          <p data-en="End-to-end 1:1 Cosplay &amp; custom sewing pattern studio combining parametric 2D CAD, real-time WebGL cloth preview, conversational pattern editing, and 1:1 Chinese/English A0 &amp; A4 printable PDFs." data-zh="面向 Cosplay 与独立制衣的 1:1 纸样与物理试穿工作台，打通参数化 2D 纸样、网页实时 3D 试衣、自然语言口语改版与 1:1 A0/A4 打印图纸输出。">
+            End-to-end 1:1 Cosplay &amp; custom sewing pattern studio combining parametric 2D CAD, real-time WebGL cloth preview, conversational pattern editing, and 1:1 Chinese/English A0 &amp; A4 printable PDFs.
+          </p>
+          <a class="mini-btn" href="https://kiri.nonetplay.site" target="_blank" rel="noopener">kiri.nonetplay.site &rarr;</a>
+        </div>
+
+        <div class="sys-card">
+          <div class="sys-card-top">
+            <h3>NoNetPlay</h3>
+            <span class="yr">2025–2026</span>
+          </div>
+          <p data-en="Zero-network iOS on-device AI speech translation and local LLM assistant running ASR, translation, and chat fully locally on Apple Silicon mobile hardware with strict privacy guarantees." data-zh="全离线 iOS 端侧实时同传与本地大模型对话应用，所有语音识别、翻译与推理均在手机本地芯片完成，零联网、零云端上传。">
+            Zero-network iOS on-device AI speech translation and local LLM assistant running ASR, translation, and chat fully locally on Apple Silicon mobile hardware with strict privacy guarantees.
+          </p>
+          <a class="mini-btn" href="https://github.com/nonetplay/nonetplay" target="_blank" rel="noopener">GitHub &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Published Books -->
+  <section id="books">
+    <div class="sec-head">
+      <h2 data-en="Published Books" data-zh="出版技术专著">Published Books</h2>
+      <span class="sec-note" data-en="3 Published · 1 Forthcoming" data-zh="已正式出版 3 部 · 在编 1 部">3 Published · 1 Forthcoming</span>
+    </div>
+
+    <div class="books-grid">
+      <div class="book-card">
+        <div class="book-cover c-cw" aria-hidden="true">
+          <span class="bc-yr">2026</span>
+          <span class="bc-t">OpenClaw<br />实战指南</span>
+          <span class="bc-p">水利水电社</span>
+        </div>
+        <div class="book-info">
+          <h3 data-en="OpenClaw Practical Guide: From Beginner to Mastery" data-zh="《OpenClaw 实战指南：从入门到精通》">OpenClaw Practical Guide: From Beginner to Mastery</h3>
+          <div class="book-pub" data-en="China Water &amp; Power Press · 2026 · ISBN 978-7-5226-4660-2" data-zh="中国水利水电出版社 · 2026 · ISBN 978-7-5226-4660-2">China Water &amp; Power Press · 2026 · ISBN 978-7-5226-4660-2</div>
+          <p class="book-desc" data-en="Hands-on engineering monograph on local-first autonomous personal AI agents, tool orchestration, and reproducible deployment workflows." data-zh="系统拆解本地优先个人 AI Agent 架构、工具编排与工程化落地全流程的实战技术专著。">
+            Hands-on engineering monograph on local-first autonomous personal AI agents, tool orchestration, and reproducible deployment workflows.
+          </p>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover c-pk" aria-hidden="true">
+          <span class="bc-yr">2025</span>
+          <span class="bc-t">Manus<br />从入门<br />到精通</span>
+          <span class="bc-p">北京大学社</span>
+        </div>
+        <div class="book-info">
+          <h3 data-en="Manus: From Beginner to Mastery" data-zh="《Manus 从入门到精通》">Manus: From Beginner to Mastery</h3>
+          <div class="book-pub" data-en="Peking University Press · 2025 · ISBN 978-7-301-36503-8" data-zh="北京大学出版社 · 2025 · ISBN 978-7-301-36503-8">Peking University Press · 2025 · ISBN 978-7-301-36503-8</div>
+          <p class="book-desc" data-en="Explores general-purpose AI agent architecture from reasoning to autonomous tool execution across real-world analytical and creative workflows." data-zh="深入剖析通用型 AI Agent “从思考到行动”的底层机制与跨行业真实自动化工作流实战。">
+            Explores general-purpose AI agent architecture from reasoning to autonomous tool execution across real-world analytical and creative workflows.
+          </p>
+          <span class="book-badge" data-en="#1 Category Bestseller · Dangdang" data-zh="当当同类新书榜第 1 名">#1 Category Bestseller · Dangdang</span>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover c-th" aria-hidden="true">
+          <span class="bc-yr">2023</span>
+          <span class="bc-t">零基础学<br />Web 3.0</span>
+          <span class="bc-p">清华大学社</span>
+        </div>
+        <div class="book-info">
+          <h3 data-en="Web 3.0 from Scratch" data-zh="《零基础学 Web 3.0》">Web 3.0 from Scratch</h3>
+          <div class="book-pub" data-en="Tsinghua University Press · 2023 · ISBN 978-7-302-62200-0" data-zh="清华大学出版社 · 2023 · ISBN 978-7-302-62200-0">Tsinghua University Press · 2023 · ISBN 978-7-302-62200-0</div>
+          <p class="book-desc" data-en="Comprehensive primer covering blockchain primitives, decentralized identity, wallets, DAOs, and programmable Web3 applications." data-zh="系统梳理区块链底层原理、去中心化钱包、DAO 与 Web 3.0 应用生态的技术入门与实战著作。">
+            Comprehensive primer covering blockchain primitives, decentralized identity, wallets, DAOs, and programmable Web3 applications.
+          </p>
+          <span class="book-badge" data-en="#1 Category Bestseller · Dangdang" data-zh="当当同类畅销榜第 1 名">#1 Category Bestseller · Dangdang</span>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-cover c-rb" aria-hidden="true">
+          <span class="bc-yr">2026</span>
+          <span class="bc-t">智能机器人<br />导论</span>
+          <span class="bc-p">在编书稿</span>
+        </div>
+        <div class="book-info">
+          <h3 data-en="Introduction to Intelligent Robotics" data-zh="《智能机器人导论》">Introduction to Intelligent Robotics</h3>
+          <div class="book-pub" data-en="Manuscript in Preparation · 2026" data-zh="书稿编写与报题中 · 2026">Manuscript in Preparation · 2026</div>
+          <p class="book-desc" data-en="Bridges foundation models, embodied intelligence, physics simulation, and real-world robotic manipulation with reproducible simulation exercises." data-zh="聚焦大模型与具身智能结合，涵盖物理仿真环境、控制基础与智能机器人系统工程实践。">
+            Bridges foundation models, embodied intelligence, physics simulation, and real-world robotic manipulation with reproducible simulation exercises.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Experience -->
+  <section id="background">
+    <div class="sec-head">
+      <h2 data-en="Education &amp; Experience" data-zh="学历背景与行业履历">Education &amp; Experience</h2>
+    </div>
+
+    <div class="cv-grid">
+      <div class="cv-col">
+        <h3 data-en="Education &amp; Academic Visiting" data-zh="教育与访学背景">Education &amp; Academic Visiting</h3>
+
+        <div class="cv-item">
+          <div class="cv-org" data-en="Stanford University" data-zh="斯坦福大学（Stanford University）">Stanford University</div>
+          <div class="cv-role" data-en="Visiting Scholar" data-zh="访问学者（Visiting Scholar）">Visiting Scholar</div>
+          <div class="cv-detail" data-en="Interdisciplinary research across artificial intelligence, autonomous agents, and applied digital systems." data-zh="聚焦人工智能、自主 Agent 与跨学科数字系统交叉创新研究。">
+            Interdisciplinary research across artificial intelligence, autonomous agents, and applied digital systems.
+          </div>
+        </div>
+
+        <div class="cv-item">
+          <div class="cv-org" data-en="Macau University of Science and Technology (MUST)" data-zh="澳门科技大学（MUST）">Macau University of Science and Technology (MUST)</div>
+          <div class="cv-role" data-en="M.A. in Applied Economics" data-zh="应用经济学硕士（M.A. in Applied Economics）">M.A. in Applied Economics</div>
+          <div class="cv-detail" data-en="Quantitative analysis, digital economy mechanisms, and technology-driven product economics." data-zh="数量分析、数字经济机制与科技产品商业建模。">
+            Quantitative analysis, digital economy mechanisms, and technology-driven product economics.
+          </div>
+        </div>
+
+        <div class="cv-item">
+          <div class="cv-org" data-en="Macau University of Science and Technology (MUST)" data-zh="澳门科技大学（MUST）">Macau University of Science and Technology (MUST)</div>
+          <div class="cv-role" data-en="B.A. in Journalism and Communication" data-zh="新闻传播学学士（B.A. in Journalism &amp; Communication）">B.A. in Journalism and Communication</div>
+          <div class="cv-detail" data-en="Communication theory, visual storytelling, and digital media production." data-zh="传播理论、视觉叙事与数字媒体内容架构。">
+            Communication theory, visual storytelling, and digital media production.
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-col">
+        <h3 data-en="Industry &amp; Leadership" data-zh="产品与工程履历">Industry &amp; Leadership</h3>
+
+        <div class="cv-item">
+          <div class="cv-org">4131 Super Intelligence Lab &amp; Kiri Atelier</div>
+          <div class="cv-role" data-en="Founder &amp; Independent Researcher" data-zh="创始人 · 独立研究者">Founder &amp; Independent Researcher</div>
+          <div class="cv-detail" data-en="Built and shipped 7+ AI products spanning physics-verified computational garment design (Kiri), on-device speech/LLM inference (NoNetPlay), and creative agent pipelines." data-zh="主导研发并落地 7 款以上 AI 产品，覆盖物理验版服装打版（Kiri）、端侧离线语音同传（NoNetPlay）与多 Agent 自动化流水线。">
+            Built and shipped 7+ AI products spanning physics-verified computational garment design (Kiri), on-device speech/LLM inference (NoNetPlay), and creative agent pipelines.
+          </div>
+        </div>
+
+        <div class="cv-item">
+          <div class="cv-org" data-en="AI &amp; Web3 Ventures" data-zh="AI 与区块链科技创业">AI &amp; Web3 Ventures</div>
+          <div class="cv-role" data-en="Product Lead (0 &rarr; 1)" data-zh="产品负责人（0 → 1 主导落地）">Product Lead (0 &rarr; 1)</div>
+          <div class="cv-detail" data-en="Architected an enterprise multi-agent collaboration platform from scratch and led a Web3 AI Agent wallet product through a $2M seed round." data-zh="从 0 到 1 主导落地企业级多 Agent 协同平台，并曾主导一款 Web3 AI Agent 钱包产品完成 200 万美元种子轮融资。">
+            Architected an enterprise multi-agent collaboration platform from scratch and led a Web3 AI Agent wallet product through a $2M seed round.
+          </div>
+        </div>
+
+        <div class="cv-item">
+          <div class="cv-org">Conflux · OKX</div>
+          <div class="cv-role" data-en="Product" data-zh="核心产品履历">Product</div>
+          <div class="cv-detail" data-en="Product architecture and ecosystem development across high-throughput Web3 infrastructure and consumer platforms; ongoing embodied AI exchanges with robotics teams including Unitree Robotics and Tesla." data-zh="负责基础设施与应用层核心产品建设；近年持续深入具身智能领域，曾多次参访宇树科技、特斯拉等前沿企业交流机器人与大模型融合。">
+            Product architecture and ecosystem development across high-throughput Web3 infrastructure and consumer platforms; ongoing embodied AI exchanges with robotics teams including Unitree Robotics and Tesla.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>&copy; 2026 Feiyu Chen (陈飞宇) · <a href="mailto:chenfeiyu0128@163.com">chenfeiyu0128@163.com</a> · <a href="https://github.com/caspianchan31" target="_blank" rel="noopener">github.com/caspianchan31</a></div>
+  <span class="draft-pill" data-en="4131 Super Intelligence Lab · Kiri Atelier" data-zh="4131 Super Intelligence Lab · Kiri 裁雾">4131 Super Intelligence Lab · Kiri Atelier</span>
+</footer>
+
+<!-- 3-View Physics Gallery Modal -->
+<div class="modal-bg" id="gallery-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 data-en="Kiri-PhysPattern · Verified Multi-Layer 3-View Physics Renders" data-zh="Kiri-PhysPattern · 四套双层真物理成衣棚拍三视图">Kiri-PhysPattern · Verified Multi-Layer 3-View Physics Renders</h3>
+      <button class="modal-close" type="button" data-close="gallery-modal" data-en="Close" data-zh="关闭">Close</button>
+    </div>
+    <div class="modal-tabs" id="gallery-tabs">
+      <button class="modal-tab active" data-img="assets/frieren_3views.jpg">01 Frieren (p95 1.09%)</button>
+      <button class="modal-tab" data-img="assets/furina_3views.jpg">02 Furina (p95 0.92%)</button>
+      <button class="modal-tab" data-img="assets/shinobu_3views.jpg">03 Shinobu (p95 0.77%)</button>
+      <button class="modal-tab" data-img="assets/yor_3views.jpg">04 Yor (p95 0.38%)</button>
+    </div>
+    <img class="modal-img" id="gallery-img" src="assets/frieren_3views.jpg" alt="Full physics three-view garment render" />
+  </div>
+</div>
+
+<!-- BibTeX Modal -->
+<div class="modal-bg" id="bib-modal">
+  <div class="modal-box" style="max-width: 680px;">
+    <div class="modal-head">
+      <h3>BibTeX</h3>
+      <button class="modal-close" type="button" data-close="bib-modal" data-en="Close" data-zh="关闭">Close</button>
+    </div>
+    <pre class="bibtex" id="bib-text">@article{chen2026kiriphyspattern,
+  title   = {Kiri-PhysPattern: Physics-in-the-Loop Multi-Layer Sewing Pattern Generation and Live Editing for Complex Costumes},
+  author  = {Chen, Feiyu},
+  journal = {arXiv preprint (in preparation)},
+  year    = {2026},
+  url     = {https://kiri.nonetplay.site}
+}</pre>
+    <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+      <button class="mini-btn solid" type="button" id="btn-copy-bib" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Language switcher
+  let lang = 'en';
+  function setLang(next) {
+    lang = next;
+    document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === next));
+    document.querySelectorAll('[data-en][data-zh]').forEach((el) => {
+      el.innerHTML = el.getAttribute(next === 'zh' ? 'data-zh' : 'data-en');
+    });
+  }
+  document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  // Modals
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  document.getElementById('btn-open-gallery').addEventListener('click', () => openModal('gallery-modal'));
+  document.getElementById('btn-open-bib').addEventListener('click', () => openModal('bib-modal'));
+  document.getElementById('btn-open-bib-2').addEventListener('click', () => openModal('bib-modal'));
+  document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.close)));
+  document.querySelectorAll('.modal-bg').forEach((bg) => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
+
+  // Gallery tabs
+  document.querySelectorAll('#gallery-tabs .modal-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#gallery-tabs .modal-tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('gallery-img').src = tab.dataset.img;
+    });
+  });
+
+  // Copy BibTeX
+  document.getElementById('btn-copy-bib').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(document.getElementById('bib-text').textContent);
+      const prev = btn.textContent;
+      btn.textContent = lang === 'zh' ? '已复制 ✓' : 'Copied ✓';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    } catch (_) {}
+  });
+</script>
+</body>
+</html>
