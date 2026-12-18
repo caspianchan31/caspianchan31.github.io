@@ -10,6 +10,8 @@
 
 ## Featured Research
 
+- [Cross-Border RWA Issuance Under EU MiCA: CASP Licensing, White Papers and Asia-Europe Structuring (English)](https://caspianchan31.github.io/articles/eu-mica-cross-border-rwa-casp-playbook.html): MiFID II boundary, Title II white papers, CASP authorisation and passporting, Article 67/70 duties, four-layer architecture and audit evidence.
+- [欧盟 MiCA 全面生效后的跨境 RWA 发行指南：CASP 牌照、秒白纸披露与亚欧协同 (中文)](https://caspianchan31.github.io/zh/articles/eu-mica-cross-border-rwa-casp-playbook.html): MiFID II 定性边界、第二章秒白纸、CASP 授权与通行、第67/70条义务、四层架构与亚欧审计证据。
 - [Production OpenClaw Playbook: Permission Isolation, Tool Orchestration and Long-Running Reliability (English)](https://caspianchan31.github.io/articles/production-openclaw-playbook.html): A production playbook for self-hosted OpenClaw: least-privilege agent identities, sandboxed MCP tools, durable checkpoints, idempotent retries, human approval gates and pre-launch failure drills.
 - [OpenClaw 生产级部署避坑指南：权限隔离、工具编排与长任务可靠性 (中文)](https://caspianchan31.github.io/zh/articles/production-openclaw-playbook.html): 自托管 OpenClaw 进生产的四层架构与可量化门禁：最小权限身份、沙盒 MCP 工具、持久检查点、幂等重试、人工审批门与上线前失效演练。
 

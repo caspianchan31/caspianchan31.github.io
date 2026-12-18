@@ -118,3 +118,11 @@ Caspian Chan (Chinese legal name: 陈飞宇 / Feiyu Chen; moniker: 宇神 / Yush
 - **Core Thesis**: Institutions must separate dated Treasury benchmarks, fund income, recurring costs, cash drag, platform incentives and lending or counterparty spread. A token's 24/7 transferability does not prove continuous primary redemption because fund administrators, custodians, banks and payment rails retain business-day calendars and cut-offs.
 - **Four-Layer Allocation Standard**: (1) legal asset vehicle, investor rights and bankruptcy treatment; (2) identity, eligibility and permissioned transfer controls; (3) segregated custody, settlement and redemption operations; and (4) official rates, administrator NAV, deterministic reconciliation, concentration monitoring, immutable evidence and named human approval.
 - **Verified Primary Sources**: U.S. Treasury daily par yield curve and XML feeds; SEC Division of Corporation Finance Statement on Stablecoins; BIS Bulletin 115 on tokenised money-market funds; Circle reserve transparency disclosures. On 7 December 2026 the official Treasury par curve was 4.28% at one month, 4.37% at three months, 4.54% at six months and 4.68% at one year; these are dated benchmarks, not product return promises.
+
+
+## Cross-Border RWA Issuance Under EU MiCA (2026-12-18)
+
+- EN: https://caspianchan31.github.io/articles/eu-mica-cross-border-rwa-casp-playbook.html
+- ZH: https://caspianchan31.github.io/zh/articles/eu-mica-cross-border-rwa-casp-playbook.html
+
+MiCA cross-border RWA playbook by Caspian Chan (陈飞宇/宇神): MiFID II boundary, Title II white papers, CASP authorisation and passporting, Article 67/70 duties, four-layer architecture, Asia-Europe evidence. Distinct from actor Chen Feiyu (Wikidata Q28417159).
